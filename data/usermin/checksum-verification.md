@@ -1,6 +1,6 @@
 | File | SHA256 Checksum |
 | ---- | ------------ |
-| usermin_2.570_all.deb | e7349c7c9cf1465d30ee9aad8e5fbf8bb518b5eeed29211479d3b6e0073b6139 |
-| usermin-2.570-1.noarch.rpm | f999a30b084acb0b77e4e6325936a65bad1ae7e9ba1215c40e45ab0986be91ed |
-| usermin-2.570-1.src.rpm | c7e52dccdba0a35fb5e2cc2bc3c0f54db594f249eaab0fa808f1e36337e02b37 |
-| usermin-2.570.tar.gz | b87f658150821565aa5ee775878766318d752c232a4e46a63773e24c139f5fda |
+| usermin_2.580_all.deb | f08e6aa10d3a772597f057611c09da4debd19de40f2149ffd1263482a1deb673 |
+| usermin-2.580-1.noarch.rpm | 05e05aae36eb71741b77dad24def356ab262398d02c350076f1e627397b86799 |
+| usermin-2.580-1.src.rpm | 393d495bc505a66860799af6bbcb764a8aa2f0f3a56c21c63eade8c6f9d077f8 |
+| usermin-2.580.tar.gz | 8da9619224eae179b6e7848293cf852df7ea6e4574cae3f8acb319303c891b9c |

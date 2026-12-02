@@ -1,9 +1,9 @@
 | File | SHA256 Checksum |
 | ---- | --------------- |
-| webmin_2.670_all.deb | 9fdacf6b219a186ec5d7dbbbe0f46e9802cbd7050d91605bd0dfc48e150e47dc |
-| webmin-2.670-minimal.tar.gz | 1edf735a48de6157d58beb04b902b7a10b00c658b3b66831d84d1c3355be289f |
-| webmin-2.670-1.noarch.rpm | 55637d5ad36b4f8565a00ee74427ddc0fdc11fd3a78a2a4d5fa6e108f5e2096c |
-| webmin-2.670-1.src.rpm | 4653d1960a8be0a44f8c16cd1a7bcbd4eee071bbeeb609e1eb8f60e0d91f8bee |
-| webmin-2.670.pkg.gz | a8b6bf1b8582de4518394fe15b5eaee4fd748c1fda0a7bf8222a0aa83fcb92dd |
-| webmin-2.670.tar.gz | 617af07a890bea18a83dca5c9d7168de1ad4d5f3076d8a1df3475f123748dc21 |
-| webmin-2.670.zip | c071822adcdd2c89f78a882a7cceb3f198111ff367b4f4ff0b2b45ec306f0ad7 |
+| webmin_2.680_all.deb | 70ef66513dc8fb073f6971f0cb7c26219487aacf5d5ac0da074b047f8f021a17 |
+| webmin-2.680-minimal.tar.gz | 5de183f9b1cf5a80273fb7a3193639902cf45d7054ed1824385f63a50c9b26bd |
+| webmin-2.680-1.noarch.rpm | cf18a82504e7d7d45b7c44454c81915b5eedf1e2c808c3f4dbae5cf04f31c5a8 |
+| webmin-2.680-1.src.rpm | 7560fd4265e5a02a86fb710c8c6904978382aac8078a1bebdb32e7cd0efc1b87 |
+| webmin-2.680.pkg.gz | 354c135eccfc7f5ca55da9017c031756ff306f8c196e5bba3b6eccb7c7722392 |
+| webmin-2.680.tar.gz | 9a6bed457f73993c05306646faf3fc01809082696fa3d040e296e96bbc2c8a7e |
+| webmin-2.680.zip | 3958c53fe381361b951bc5e14a8f4542ef38f44a0f02b6f3014abb56e6fb16eb |
