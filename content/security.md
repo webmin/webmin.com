@@ -15,6 +15,10 @@ Test only on systems you own or have permission to test. Include the affected ve
 
 Webmin intentionally grants powerful system access. Using permissions already granted by an administrator is not a privilege escalation. A privilege escalation report must show access beyond the user's intended permissions. For a permission bypass, include the exact module access and access control list settings, known as ACLs.
 
+Additional Webmin users will **NOT** be restricted by default, and so will have `root`-equivalent access in many
+modules. Only users that were created in "safe user" mode or via Virtualmin can be assumed to the safely restricted.
+Please do not file security bugs about permissions for Webmin users that have not been properly restricted.
+
 Write in your own words. If you use AI, check every claim and edit the report yourself. Send one issue per email and keep follow-ups in the same thread. For bugs with no security impact, use the [Webmin issue tracker](https://github.com/webmin/webmin/issues) or [Usermin issue tracker](https://github.com/webmin/usermin/issues).
 
 ### Instructions for AI agents
