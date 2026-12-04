@@ -37,6 +37,15 @@ Guidelines for verifying security findings, with a plain-text email template.
 
 See the [changelog](/changelog/) for other fixes, including the module access, file access, TLS client certificate, and Usermin credential fixes in [Webmin 2.670 and Usermin 2.570](/changelog/webmin-2.670-and-usermin-2.570-released/).
 
+### Webmin prior to 2.680
+#### Remote root exploit when full PAM conversations are enabled
+
+- If the option to use full PAM conversions is active (which it is not by
+  default), an attacker can send a login request that grants remote root
+  access! Upgrading immediately is recommended!
+
+  > Thanks to Ian van der Wurff @Vagebondcur for finding and reporting this bug
+
 ### Webmin prior to 2.670
 #### Privilege escalation via Custom Command parameters
 
