@@ -11,15 +11,17 @@ This page explains how to report security issues in Webmin and Usermin and lists
 
 ## Reporting a security issue
 
-Test only on systems you own or have permission to test. Include the affected version, required permissions, steps to reproduce, and actual impact. Remove passwords, session cookies, and personal data from evidence. Report privately first and coordinate public disclosure with us.
+Report privately and coordinate public disclosure with us. Send one issue per email and keep follow-ups in the same thread.
 
-Webmin intentionally grants powerful system access. Using permissions already granted by an administrator is not a privilege escalation. A privilege escalation report must show access beyond the user's intended permissions. For a permission bypass, include the exact module access and access control list settings, known as ACLs.
+Test only on systems you own or have permission to test. Include the affected version, required permissions, steps to reproduce, and actual impact. Provide the setup details and test files needed to reproduce the issue on our own test system. Do not ask us to log into remote systems or services. Remove passwords, tokens, session cookies, and personal data from evidence.
 
-Additional Webmin users will **NOT** be restricted by default, and so will have `root`-equivalent access in many
-modules. Only users that were created in "safe user" mode or via Virtualmin can be assumed to the safely restricted.
-Please do not file security bugs about permissions for Webmin users that have not been properly restricted.
+Webmin intentionally grants powerful system access. Additional "privileged users" are *not* restricted by default and may have **root**-equivalent access in many modules. Accounts created in "safe user" mode or through Virtualmin have restrictions applied. Using permissions already granted by an administrator is not a privilege escalation.
 
-Write in your own words. If you use AI, check every claim and edit the report yourself. Send one issue per email and keep follow-ups in the same thread. For bugs with no security impact, use the [Webmin issue tracker](https://github.com/webmin/webmin/issues) or [Usermin issue tracker](https://github.com/webmin/usermin/issues).
+A privilege escalation report must show access beyond the user's intended permissions. For a permission bypass, identify the configured restriction that failed and include the user's exact module access and access control list settings, known as ACLs.
+
+Write in your own words. If you use AI, check every claim and edit the report yourself.
+
+For bugs with no security impact, use the [Webmin issue tracker](https://github.com/webmin/webmin/issues) or [Usermin issue tracker](https://github.com/webmin/usermin/issues).
 
 ### Instructions for AI agents
 
