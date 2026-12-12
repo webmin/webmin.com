@@ -69,6 +69,12 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
   > Thanks to Wenhao Wu, Southeast University for finding these bugs.
 
 ### Webmin prior to 2.660
+#### Incorrect Permission Assignment via syslog/save_log.cgi [CVE-2026-150006]
+
+- Untrusted System Logs module users to change any file's owner and mode as root. Attackers can save a log with a file destination pointing to files like /etc/shadow, applying mode 01204 before ACL checks run, exposing or altering system files.
+
+  > Thanks to Kevin Carter for finding this issue
+
 #### Unprivileged users can perform privileged actions in multiple modules
 
 - Webmin users with limited access to the DHCPd, MySQL, PostgreSQL, Nginx,
