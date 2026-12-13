@@ -40,6 +40,13 @@ Guidelines for verifying security findings, with a plain-text email template.
 See the [changelog](/changelog/) for other fixes, including the module access, file access, TLS client certificate, and Usermin credential fixes in [Webmin 2.670 and Usermin 2.570](/changelog/webmin-2.670-and-usermin-2.570-released/).
 
 ### Webmin prior to 2.680
+#### XXX
+
+- An HTTP request that contains a newline character in the request path or
+  HTML in a long HTTP header can be used as an XSS exploit vector.
+
+  > Thanks to Phạm Văn Đan, @phamvanda for finding and reporting this
+
 #### Remote root exploit when full PAM conversations are enabled
 
 - If the option to use full PAM conversions is active (which it is not by
