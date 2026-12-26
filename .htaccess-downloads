@@ -76,6 +76,8 @@ Redirect /download/yum/webmin-2.670-1.noarch.rpm https://prdownloads.sourceforge
 Redirect /download/yum/newkey-webmin-2.670-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/newkey-webmin-2.670-1.noarch.rpm
 Redirect /download/yum/webmin-2.680-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/webmin-2.680-1.noarch.rpm
 Redirect /download/yum/newkey-webmin-2.680-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/newkey-webmin-2.680-1.noarch.rpm
+Redirect /download/yum/webmin-2.690-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/webmin-2.690-1.noarch.rpm
+Redirect /download/yum/newkey-webmin-2.690-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/newkey-webmin-2.690-1.noarch.rpm
 
 Redirect /download/yum/usermin-1.791-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/usermin-1.791-1.noarch.rpm
 Redirect /download/yum/usermin-1.801-1.noarch.rpm https://prdownloads.sourceforge.net/webadmin/usermin-1.801-1.noarch.rpm

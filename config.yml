@@ -47,7 +47,7 @@ enableRobotsTXT: true
 
 params:
   version: 
-    webmin: '2.680'
+    webmin: '2.690'
     usermin: '2.580'
 
   env: production
