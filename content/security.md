@@ -39,6 +39,21 @@ Guidelines for verifying security findings, with a plain-text email template.
 
 See the [changelog](/changelog/) for other fixes, including the module access, file access, TLS client certificate, and Usermin credential fixes in [Webmin 2.670 and Usermin 2.570](/changelog/webmin-2.670-and-usermin-2.570-released/).
 
+### Webmin prior to 2.690
+#### Sudo check bypassed when full PAM conversations are enabled [CVE-2026-158983]
+
+- If Webmin's sudo login feature is enabled at the same time as full PAM
+  conversations or local authentication, all users are incorrectly treated as
+  sudo-capable! 
+
+  > Thanks to Takumasa Okamoto for reporting this
+
+#### User limited to one MySQL database can run commands as root with some MySQL versions
+
+- If the installed MySQL client version does not support the --sandbox flag, a restricted Webmin user who can execute SQL files and is not configured to run commands as a non-root user can use ! escapes in the SQL to run commands as root.
+
+  > Thanks to Kalp Shah https://github.com/Highcryp17 for finding and reporting this
+
 ### Webmin prior to 2.680
 #### XSS exploits via HTTP headers
 
