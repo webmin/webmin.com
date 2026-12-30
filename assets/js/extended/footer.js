@@ -32,9 +32,14 @@
                 headerElemTopOffset = document
                     .querySelector(headerTargSel)
                     .getBoundingClientRect().top,
+                // Landing pages enlarge the header on big windows. Sizes measured on
+                // screen include that, but sizes set inside the header must not.
+                headerScale =
+                    headerElemHeight / document.querySelector(headerTargSel).offsetHeight || 1,
                 hmenuRightOffset =
-                    document.documentElement.getBoundingClientRect().width -
-                    hmenuLinkText.getBoundingClientRect().right,
+                    (document.documentElement.getBoundingClientRect().width -
+                        hmenuLinkText.getBoundingClientRect().right) /
+                    headerScale,
                 hmenuDropDownTarg = hmenuLink.querySelector(hmenuDropDownTargSel);
             if (hmenuDropDownTarg) {
                 const hmenuRightOffsetValue = hmenuRightOffset.toFixed(2) + "px",
@@ -58,7 +63,7 @@
                     hmenuDropDownTarg.style.bottom =
                         "calc(" +
                         ((
-                            hmenuLinkText.getBoundingClientRect().height +
+                            hmenuLinkText.getBoundingClientRect().height / headerScale +
                             parseFloat(window.getComputedStyle(hmenuLinkText).paddingTop) -
                             2.5
                         ).toFixed(2) +
@@ -69,7 +74,7 @@
                     hmenuDropDownTarg.style.top =
                         "calc(" +
                         ((
-                            hmenuLinkText.getBoundingClientRect().height +
+                            hmenuLinkText.getBoundingClientRect().height / headerScale +
                             parseFloat(window.getComputedStyle(hmenuLinkText).paddingBottom) -
                             4.5
                         ).toFixed(2) +
@@ -422,8 +427,9 @@
     document.addEventListener("DOMContentLoaded", function () {
         // Implement the top bouncy loader on each link click
         document.querySelectorAll("a").forEach(function (link) {
+            // A link inside inline SVG has an object as its href, not text
             if (
-                link.href &&
+                typeof link.href === "string" &&
                 link.href.includes(location.hostname) &&
                 link.target !== "_blank" &&
                 !link.href.startsWith("mailto:") &&
