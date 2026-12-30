@@ -39,6 +39,16 @@ Guidelines for verifying security findings, with a plain-text email template.
 
 See the [changelog](/changelog/) for other fixes, including the module access, file access, TLS client certificate, and Usermin credential fixes in [Webmin 2.670 and Usermin 2.570](/changelog/webmin-2.670-and-usermin-2.570-released/).
 
+### Webmin prior to 2.691
+#### Unread POST input can be used in XSS attack
+
+- If an admin is logged into Webmin and submits a form on a malicious website
+  that knows the URL of the admin's Webmin server and their browser's HTTP
+  connection stays open, their request could contain attacker-controlled content.
+  This could potentially be used to execute commands as root.
+
+  > Thanks to BlueTech AI Labs for reporting this.
+
 ### Webmin prior to 2.690 and Usermin prior to 2.590
 #### Sudo check bypassed when full PAM conversations are enabled [CVE-2026-158983]
 
