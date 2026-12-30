@@ -61,11 +61,13 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
 
   > Thanks to Emiliano Versini for finding and reporting this issue.
 
-#### Remote root exploit when full PAM conversations are enabled
+#### Incomplete fix for the remote root exploit with full PAM conversations
 
-- The fix for this issue in Webmin 2.680 was incomplete. If the option to use
-  full PAM conversations is active (which it is not by default), an attacker
-  could still get a root session without a valid login.
+- The fix in Webmin 2.680 could be bypassed. If the option to use full PAM
+  conversations is active (which it is not by default), and Webmin also allows
+  sudo logins or logins by Unix users without a Webmin account, an attacker can
+  get a root session without a valid login. Upgrading is recommended even if
+  you already run 2.680.
 
   > Thanks to Prismiq Security for finding and reporting this
 
