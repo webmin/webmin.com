@@ -71,6 +71,95 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
 
   > Thanks to Emiliano Versini for finding and reporting this issue.
 
+#### Authentication bypass via crafted PAM login requests
+
+- The fix in Webmin 2.680 could be bypassed. If the option to use full PAM
+  conversations is active (which it is not by default), and Webmin also allows
+  sudo logins or logins by Unix users without a Webmin account, an attacker can
+  get a root session without a valid login. Upgrading is recommended even if
+  you already run 2.680.
+
+  > Thanks to Prismiq Security for finding and reporting this
+
+#### Upload tracker reads and deletes files as root
+
+- A logged-in user with write access to a home directory can cause the upload
+  progress tracker to read or delete files elsewhere on the system as root.
+
+  > Thanks to Krishna Manohar for finding and reporting this
+
+#### Privilege escalation in Users and Groups, LDAP Users and Groups and Apache modules
+
+- Untrusted Webmin users with limited access to these modules can use
+  unchecked account fields, home directory paths or document root paths to
+  create privileged accounts or run commands as root.
+
+  > Thanks to Robert Jaroszuk @ Nordasys, and to a researcher reporting via
+    VulnCheck, for finding and reporting these issues
+
+#### Privilege escalation in Squid and Linux Firewall modules
+
+- An untrusted Webmin user limited to one directory in the Squid module can
+  access files outside of it. In the Linux Firewall module, text in a saved
+  rule can be run as a command by root when the rules are applied.
+
+  > Thanks to Robert Jaroszuk @ Nordasys for finding and reporting these issues
+
+#### Filesystem Backup restores accept extra command options
+
+- On systems other than Linux, an untrusted Webmin user who is only allowed to
+  restore backups can pass extra options to the restore command and run
+  commands as root.
+
+  > Thanks to Alexandru-Ionut Jipa for finding and reporting this
+
+#### Webmin Users restrictions bypassed using a certificate name
+
+- An untrusted Webmin user who can edit accounts and their SSL certificate
+  names can change other login restrictions of those accounts, such as allowed
+  addresses and times, without permission to do so.
+
+  > Thanks to @mamba666uyee for finding and reporting this
+
+#### Download address restrictions bypassed
+
+- Users limited to downloading from public IP addresses can still cause Webmin
+  to send requests to private addresses, because the address was checked only
+  after connecting. FTP data connections were not checked at all.
+
+  > Thanks to ThanhNguyxn and Krishna Manohar for finding and reporting these
+    issues
+
+#### Unsigned announcements shown on the dashboard
+
+- Webmin fetched announcements without verifying the server certificate or a
+  signature, and did not escape their titles. An attacker able to intercept
+  this traffic can run scripts in the browser of a logged-in administrator.
+
+  > Thanks to Özgün Kültekin, Wakefield for finding and reporting this
+
+#### XSS exploit via the pre-login banner [CVE-2026-146398]
+
+- If a pre-login banner that includes the login URL is configured, a malicious
+  link can add attacker-controlled HTML to the banner page.
+
+  > Thanks to Daniel Moreano for finding and fixing this issue
+
+#### XSS exploit in System and Server Status history [CVE-2026-146399]
+
+- Monitor history from a remote Webmin server was shown without escaping, so
+  a malicious remote server can run scripts in the browser of the user viewing
+  it.
+
+  > Thanks to Daniel Moreano for finding and fixing this issue
+
+#### Unescaped output in HTTP Tunnel module and redirects
+
+- Error messages in the HTTP Tunnel module included the requested address
+  without escaping, and redirect addresses could contain newline characters.
+
+  > Thanks to Krishna Manohar for finding and reporting these issues
+
 ### Webmin prior to 2.680
 #### XSS exploits via HTTP headers
 
@@ -86,6 +175,44 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
   access! Upgrading immediately is recommended!
 
   > Thanks to Ian van der Wurff @Vagebondcur for finding and reporting this bug
+
+#### Privilege escalation in Minecraft Server module
+
+- An untrusted Webmin user with access to the Minecraft Server module can run
+  commands as root, and copy or delete directories outside of the server
+  directory.
+
+  > Thanks to Tuan Berdasi Musik for finding and reporting these issues
+
+#### XSS exploits in Webmin Actions Log module
+
+- A malicious link to the Actions Log search page, or a crafted object name
+  recorded in the log, can run scripts in the browser of the user viewing it.
+
+  > Thanks to Tuan Berdasi Musik for finding and reporting these issues
+
+#### Privilege escalation via Apache log settings
+
+- An untrusted Webmin user who can edit an Apache virtual host, including a
+  Virtualmin domain owner, can bypass the restriction on sending logs to a
+  program, and so run commands as root.
+
+  > Thanks to Özgün Kültekin, Wakefield for finding and reporting this
+
+#### Postfix alias options can be changed without permission
+
+- An untrusted Webmin user with limited access to the Postfix module can change
+  mail server options via the aliases page even if denied access to it.
+
+  > Thanks to Sohal Gautam for finding and reporting this
+
+#### XSS attack via XML email attachments
+
+- Viewing an untrusted email attachment in an XML format such as XHTML can be
+  used to trigger an XSS attack in the Read User Mail module.
+
+  > Thanks to Andrea Carlo Maria Dattola, Marco Ventura and Massimiliano Brolli
+    of TIM Security Red Team Research - TIM S.p.A
 
 ### Webmin prior to 2.670
 #### Privilege escalation via Custom Command parameters
@@ -147,6 +274,13 @@ apply this restriction to domain owners and extra administrators.
 - Webmin users who click on a malicious link to their server are vulnerable to this XSS vulnerability that could be used to execute attacker-controlled commands.
 
   > Thanks to Emiliano Versini for finding and reporting this issue.
+
+#### Read-only users can delete files
+
+- A Webmin user in read-only mode with access to the Software Packages module
+  can delete files outside of the Webmin temporary directory.
+
+  > Thanks to Mitchell Benjamin for finding and reporting this
 
 ### Webmin prior to 2.641
 #### Stored XSS in System and Server Status module [CVE-2026-22678]
