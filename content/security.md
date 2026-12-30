@@ -61,7 +61,7 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
 
   > Thanks to Emiliano Versini for finding and reporting this issue.
 
-#### Incomplete fix for the remote root exploit with full PAM conversations
+#### Authentication bypass via crafted PAM login requests
 
 - The fix in Webmin 2.680 could be bypassed. If the option to use full PAM
   conversations is active (which it is not by default), and Webmin also allows
