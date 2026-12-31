@@ -39,7 +39,7 @@ Guidelines for verifying security findings, with a plain-text email template.
 
 See the [changelog](/changelog/) for other fixes, including the module access, file access, TLS client certificate, and Usermin credential fixes in [Webmin 2.670 and Usermin 2.570](/changelog/webmin-2.670-and-usermin-2.570-released/).
 
-### Webmin prior to 2.691
+### Webmin prior to 2.691 and Usermin prior to 2.591
 #### Unread POST input can be used in XSS attack
 
 - If an admin is logged into Webmin and submits a form on a malicious website
@@ -48,6 +48,78 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
   This could potentially be used to execute commands as root.
 
   > Thanks to BlueTech AI Labs for reporting this.
+
+#### HTML email can run commands when opened or clicked
+
+- A malicious HTML email opened in the Read User Mail module can trigger
+  actions with the permissions of the logged-in user, which means running
+  commands as root for a Webmin administrator. Usermin is also affected.
+
+  > Thanks to tiar and musicurgy for finding and reporting these issues
+
+#### Links from other websites bypass the referrer check
+
+- Webmin users who click on a malicious link on another website while logged
+  in can have attacker-controlled commands run as root. Usermin is also
+  affected.
+
+  > Thanks to musicurgy for finding and reporting this
+
+#### Privilege escalation using help pages
+
+- An untrusted Webmin user who can also create a file on the server can have
+  it opened as a help page, and so run commands as root.
+
+  > Thanks to Pruthvi (@pruthvikx) for finding and reporting this
+
+#### Custom Commands run as root on remote servers
+
+- A command configured to run as another user could run as root on a remote
+  Webmin server. The remote server must be upgraded as well.
+
+  > Thanks to iPuppeteer - Red Centipede Security for finding and reporting this
+
+#### MySQL and PostgreSQL module users can run commands as root
+
+- An untrusted Webmin user with access to all databases in either module can
+  use a crafted database name to run commands as root.
+
+  > Thanks to [Kalp Shah](https://github.com/Highcryp17) for finding and reporting this
+
+#### MySQL module users can read files as root
+
+- An untrusted Webmin user who can execute SQL can import local files that they
+  are not allowed to access. The fix in Webmin 2.690 was incomplete.
+
+  > Thanks to [Kalp Shah](https://github.com/Highcryp17) for finding and reporting this
+
+#### Privilege escalation using Nginx module
+
+- An untrusted Webmin user with limited access to the Nginx module can add
+  directives that they are not allowed to use, and so run commands as root.
+
+  > Thanks to Robert Jaroszuk @ Nordasys for finding and reporting this
+
+#### Usermin users can run commands as root via the GnuPG key list
+
+- Any Usermin user with access to the File Manager module can run commands as
+  root using their own GnuPG configuration.
+
+  > Thanks to Özgün Kültekin, Wakefield for finding and reporting this
+
+#### Command execution via GnuPG key names in Usermin
+
+- Exporting or editing an imported GnuPG key with a malicious name can run
+  commands as the logged-in Usermin user.
+
+  > Thanks to miielp for finding and reporting this
+
+#### XSS attack via calendar invites in Usermin
+
+- Opening an untrusted email with a malicious calendar invite can be used to
+  run commands as the logged-in Usermin user.
+
+  > Thanks to Özgün Kültekin, Wakefield for finding and reporting this
 
 ### Webmin prior to 2.690 and Usermin prior to 2.590
 #### Sudo check bypassed when full PAM conversations are enabled [CVE-2026-158983]
@@ -62,7 +134,7 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
 
 - If the installed MySQL client version does not support the --sandbox flag, a restricted Webmin user who can execute SQL files and is not configured to run commands as a non-root user can use ! escapes in the SQL to run commands as root.
 
-  > Thanks to Kalp Shah https://github.com/Highcryp17 for finding and reporting this
+  > Thanks to [Kalp Shah](https://github.com/Highcryp17) for finding and reporting this
 
 #### XSS exploit via the login page
 
