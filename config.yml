@@ -69,21 +69,28 @@ params:
     Text: "Suggest Changes"
     appendFilePath: true
 
-  # home-info mode
-  homeInfoParams:
-    Title: ""
-    content: >
-        Webmin is a web-based system administration tool for Unix-like servers, 
-        and services with about 1,000,000 yearly installations worldwide. Using it,
-        it is possible to configure operating system internals, such as users, disk
-        quotas, services or configuration files, as well as modify, and control
-        open-source apps, such as **BIND** DNS Server, **Apache** HTTP Server, 
-        **PHP**, **MySQL**, and many more.
-  
-  # we always need the container
-  socialIcons:
-    - name: github
-      url: "https://github.com/webmin/webmin"
+  # Hero of the homepage; its sections are in content/_index.md
+  index:
+    # Drawing next to the text: "thirty" is a 30 made of module icons, "glass" is
+    # a terminal and a file manager to try
+    hero: "thirty"
+    slogan: "Your whole server in your browser"
+    subSlogan: "Manage users, disks, packages, services, firewalls and databases on Linux and other Unix-like systems, with a full terminal and file manager built in."
+
+    buttons:
+      - url: "/download/"
+        text: "Get Webmin"
+        class: "danger"
+        arrow: true
+      - url: "/docs/"
+        text: "Read the docs"
+        class: "light"
+      - url: "https://github.com/webmin/webmin"
+        text: "stars on GitHub"
+        class: "light"
+        stars:
+          repo: webmin/webmin
+          fallback: 6232 # used if GitHub can't be reached during the build
 
   # we need to respect user OS preferences in terms of chosen color palette
   defaultTheme: auto

@@ -1,0 +1,27 @@
+<script>
+    (function () {
+        const header = document.querySelector("body > header");
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        let lastScroll = window.scrollY, snapTimer;
+
+        // CSS keeps the header in place. Change its colours when it reaches the top.
+        function updateHeader() {
+            header.classList.toggle("header-sticky", header.getBoundingClientRect().top <= 0);
+        }
+
+        // Snap back to the top only when scrolling up near the start of the page.
+        window.addEventListener("scroll", function () {
+            updateHeader();
+            clearTimeout(snapTimer);
+            const current = window.scrollY;
+            if (current < lastScroll && current > 0 && current < window.innerHeight / 2 && !reducedMotion.matches) {
+                snapTimer = setTimeout(function () {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }, 180);
+            }
+            lastScroll = current;
+        });
+        window.addEventListener("resize", updateHeader);
+        updateHeader();
+    })();
+</script>

@@ -1,0 +1,21 @@
+{{- /* Hero drawing: a 30 made of module icons. The shape, the modules and their
+       icons are in assets/data/hero_thirty.yaml. The icons are image files, because
+       their gradients share IDs. They are lazy, so that a narrow window, where the
+       drawing is hidden, does not download them. */ -}}
+{{- $data := resources.Get "data/hero_thirty.yaml" | transform.Unmarshal }}
+{{- $next := 0 }}
+<div class="wb-thirty">
+    <div class="wb-tiles" role="img" aria-label="30, made of Webmin module icons">
+        {{- range $data.digits }}
+        {{- range split . "" }}
+        {{- if eq . "#" }}
+        {{- $module := index $data.modules $next }}{{ $next = add $next 1 }}
+        <span data-name="{{ $module.name }}"><img src="{{ (resources.Get (printf "images/modules/%s" $module.icon)).RelPermalink }}" width="48" height="48" alt="" loading="lazy"></span>
+        {{- else }}
+        <span></span>
+        {{- end }}
+        {{- end }}
+        {{- end }}
+    </div>
+    <p class="wb-caption"><b>1997 – 2027</b> Thirty years of uptime</p>
+</div>

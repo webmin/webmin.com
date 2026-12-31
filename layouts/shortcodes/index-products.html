@@ -1,0 +1,24 @@
+<!-- PRODUCTS -->
+<section class="vm-why" aria-labelledby="built-on-webmin">
+    <div class="vm-head">
+        <div>
+            <span class="vm-badge">The family</span>
+            <h2 id="built-on-webmin">Built on Webmin</h2>
+            <p>Three products add their own tools to the same base. Start with Webmin and add them when you need them.</p>
+        </div>
+    </div>
+    <div class="vm-grid wb-products">
+        {{ range .Page.Params.products }}
+        <div class="wb-{{ lower .title }}">
+            <i class="vm-tile wm wm-{{ .icon }}" aria-hidden="true"></i>
+            <h3>
+                <a href="{{ .url }}">{{ .title }}
+                    <svg class="vm-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </a>
+            </h3>
+            <p>{{ .text }}</p>
+        </div>
+        {{ end }}
+    </div>
+</section>
+<!-- END PRODUCTS -->

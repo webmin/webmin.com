@@ -1,0 +1,88 @@
+# The "30" in the hero of the homepage, for params.index.hero: thirty.
+# Shown by layouts/partials/hero-thirty.html.
+
+# Where the tiles are: 8 rows of 13 cells
+digits:
+  - "#####...####."
+  - "######.######"
+  - "....##.##..##"
+  - "..####.##..##"
+  - "..####.##..##"
+  - "....##.##..##"
+  - "######.######"
+  - "#####...####."
+
+# One module per tile, row by row from left to right. The name is desc in the
+# module's module.info, and the icon a copy of the one Webmin shows, in
+# assets/images/modules.
+modules:
+  - {module: webmin, name: Webmin Configuration, icon: webmin.svg}
+  - {module: man, name: System Documentation, icon: book.svg}
+  - {module: pap, name: PPP Dialin Server, icon: dialup.svg}
+  - {module: inittab, name: Initial System Bootup, icon: system-tools.svg}
+  - {module: mailcap, name: MIME Type Programs, icon: mail-document.svg}
+  - {module: samba, name: Samba Windows File Sharing, icon: windows-share.svg}
+  - {module: ldap-server, name: LDAP Server, icon: directory-users.svg}
+  - {module: stunnel, name: SSL Tunnels, icon: tunnel-lock.svg}
+  - {module: phpini, name: PHP Configuration, icon: phpini.svg}
+  - {module: mount, name: Disk and Network Filesystems, icon: shared-drive.svg}
+  - {module: fail2ban, name: Fail2Ban Intrusion Detector, icon: denied.svg}
+  - {module: logviewer, name: System Logs, icon: text-document.svg}
+  - {module: grub2, name: GRUB 2 Boot Loader, icon: play.svg}
+  - {module: passwd, name: Change Passwords, icon: key.svg}
+  - {module: status, name: System and Server Status, icon: traffic-light.svg}
+  - {module: lpadmin, name: Printer Administration, icon: printer.svg}
+  - {module: syslog, name: System Logs RS, icon: alert.svg}
+  - {module: sendmail, name: Sendmail Mail Server, icon: mail-tools.svg}
+  - {module: heartbeat, name: Heartbeat Monitor, icon: heart.svg}
+  - {module: smart-status, name: SMART Drive Status, icon: smart-status.svg}
+  - {module: sshd, name: SSH Server, icon: server-lock.svg}
+  - {module: postfix, name: Postfix Mail Server, icon: configure-mail.svg}
+  - {module: cron, name: Scheduled Cron Jobs, icon: clock.svg}
+  - {module: webalizer, name: Webalizer Logfile Analysis, icon: charts.svg}
+  - {module: squid, name: Squid Proxy Server, icon: globe-forward.svg}
+  - {module: format, name: Partitions on Local Disks, icon: databases.svg}
+  - {module: procmail, name: Procmail Mail Filter, icon: find-mail.svg}
+  - {module: bind8, name: BIND DNS Server, icon: settings.svg}
+  - {module: proc, name: Running Processes, icon: lightning.svg}
+  - {module: xterm, name: Terminal, icon: terminal.svg}
+  - {module: dhcpd, name: DHCP Server, icon: handshake.svg}
+  - {module: spam, name: SpamAssassin Mail Filter, icon: spam.svg}
+  - {module: ipsec, name: IPsec VPN Configuration, icon: configure-lock.svg}
+  - {module: updown, name: Upload and Download, icon: refresh.svg}
+  - {module: fdisk, name: Partitions on Local Disks, icon: disk-usage.svg}
+  - {module: hardware-info, name: Hardware Information, icon: hardware.svg}
+  - {module: inetd, name: Network Services and Protocols, icon: workstation.svg}
+  - {module: mysql, name: MySQL Database Server, icon: database.svg}
+  - {module: qmailadmin, name: QMail Mail Server, icon: qmailadmin.svg}
+  - {module: backup-config, name: Backup Configuration Files, icon: backup-disc.svg}
+  - {module: mailboxes, name: Read User Mail, icon: mail.svg}
+  - {module: package-updates, name: Software Package Updates, icon: package-up.svg}
+  - {module: firewalld, name: FirewallD, icon: firewall.svg}
+  - {module: pam, name: PAM Authentication, icon: padlock.svg}
+  - {module: logrotate, name: Log File Rotation, icon: logrotate.svg}
+  - {module: init, name: Bootup and Shutdown, icon: terminal-plug.svg}
+  - {module: rbac, name: RBAC and Projects, icon: user-lock.svg}
+  - {module: net, name: Network Configuration, icon: network-globe.svg}
+  - {module: nis, name: NIS Client and Server, icon: id-card.svg}
+  - {module: custom, name: Custom Commands, icon: custom.svg}
+  - {module: filemin, name: File Manager, icon: folders.svg}
+  - {module: useradmin, name: Users and Groups, icon: users.svg}
+  - {module: fetchmail, name: Fetchmail Mail Retrieval, icon: deliver-mail.svg}
+  - {module: tcpwrappers, name: TCP Wrappers, icon: computer-lock.svg}
+  - {module: dovecot, name: Dovecot IMAP/POP3 Server, icon: send-mail.svg}
+  - {module: bacula-backup, name: Bacula Backup System, icon: disc-backup.svg}
+  - {module: lvm, name: Logical Volume Management, icon: disk-array.svg}
+  - {module: cluster-usermin, name: Cluster Usermin Servers, icon: computer-cluster.svg}
+  - {module: acl, name: Webmin Users, icon: user.svg}
+  - {module: software, name: Software Packages, icon: package.svg}
+  - {module: ppp-client, name: PPP Dialup Client, icon: modem.svg}
+  - {module: servers, name: Webmin Servers Index, icon: network-server.svg}
+  - {module: ldap-client, name: LDAP Client, icon: client-server.svg}
+  - {module: apache, name: Apache Webserver, icon: apache.svg}
+  - {module: cluster-copy, name: Cluster Copy Files, icon: drive-up.svg}
+  - {module: htpasswd-file, name: Manage HTPasswd File, icon: document-key.svg}
+  - {module: acme, name: ACME Certificates, icon: secure-certificate.svg}
+  - {module: nginx, name: Nginx Webserver, icon: nginx.svg}
+  - {module: postgresql, name: PostgreSQL Database Server, icon: postgresql.svg}
+  - {module: bandwidth, name: Bandwidth Monitoring, icon: chart.svg}

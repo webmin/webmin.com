@@ -1,0 +1,1022 @@
+/* Webmin's own part of the landing page, on top of landing.css: the colours of
+   the hero, the module lists, the install block and the news. The styles of the
+   drawing are in hero-thirty.css and hero-glass.css. Only webmin.com loads these
+   files. */
+
+.page-index {
+  --main-max-width: 1152px;
+  --nav-width: 1268px;
+}
+
+/* The hero is dark and calm behind the text, with indigo, sky and blue light
+   behind the drawing. Each light fades in four steps, which leaves no visible
+   edge. The hex version serves browsers without oklch gradients. */
+.page-index .vm-hero {
+  --wb-light: 1;
+  --wb-indigo: 38% 60% at 84% 30%;
+  --wb-sky: 34% 46% at 60% 76%;
+  --wb-blue: 46% 66% at 75% 46%;
+  --wb-base: oklch(23% 0.105 262), oklch(26% 0.13 263) 55%, oklch(22% 0.11 266);
+  background: linear-gradient(100deg, #00164d, #001961 55%, #04114c);
+}
+
+.page-index .dark .vm-hero {
+  --wb-light: 0.85;
+  --wb-base: oklch(21% 0.105 262), oklch(24% 0.13 263) 55%, oklch(20% 0.11 266);
+  background: linear-gradient(100deg, #001147, #00135b 55%, #030a47);
+}
+
+@supports (background: linear-gradient(in oklch, #000, #fff)) {
+  .page-index .vm-hero,
+  .page-index .dark .vm-hero {
+    background:
+      radial-gradient(ellipse var(--wb-indigo), oklch(50% 0.2 276 / calc(0.42 * var(--wb-light))), oklch(50% 0.2 276 / calc(0.328 * var(--wb-light))) 25%, oklch(50% 0.2 276 / calc(0.185 * var(--wb-light))) 50%, oklch(50% 0.2 276 / calc(0.059 * var(--wb-light))) 75%, transparent),
+      radial-gradient(ellipse var(--wb-sky), oklch(60% 0.13 228 / calc(0.3 * var(--wb-light))), oklch(60% 0.13 228 / calc(0.234 * var(--wb-light))) 25%, oklch(60% 0.13 228 / calc(0.132 * var(--wb-light))) 50%, oklch(60% 0.13 228 / calc(0.042 * var(--wb-light))) 75%, transparent),
+      radial-gradient(ellipse var(--wb-blue), oklch(52% 0.21 262 / calc(0.55 * var(--wb-light))), oklch(52% 0.21 262 / calc(0.429 * var(--wb-light))) 25%, oklch(52% 0.21 262 / calc(0.242 * var(--wb-light))) 50%, oklch(52% 0.21 262 / calc(0.077 * var(--wb-light))) 75%, transparent),
+      linear-gradient(in oklch 100deg, var(--wb-base));
+  }
+}
+
+/* The main button is green, with dark text. Dark text on a light colour looks
+   thinner than the white text next to it, so a fine stroke evens that out: the
+   heavier weights of Roboto are not loaded. */
+.vm-actions .vm-primary {
+  background: #2cc46f;
+  box-shadow: 0 10px 28px -10px rgba(44, 196, 111, 0.55);
+  color: #03180f;
+  -webkit-text-stroke: 0.35px;
+}
+
+.vm-actions .vm-primary:hover {
+  background: #48d485;
+}
+
+.vm-actions .vm-primary:active {
+  background: #25ad61;
+}
+
+/* The number of stars on GitHub */
+.vm-hero .vm-stars {
+  gap: 8px;
+}
+
+.vm-hero .vm-stars svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: oklch(84% 0.15 88);
+  stroke: none;
+}
+
+.vm-stars small {
+  font-size: inherit;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Next to the drawing, the column is too narrow for the full text at first */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .vm-stars small {
+    display: none;
+  }
+}
+
+.vm-release i {
+  background: #2cc46f;
+}
+
+.vm-release strong {
+  color: #fff;
+}
+
+/* Two lines in every window */
+.vm-hero h1 span {
+  display: block;
+}
+
+/* Dots behind the drawing. They grow with the page, like everything else. */
+.vm-hero::before {
+  --dots: var(--page-scale) * 1px;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(169, 198, 255, 0.42) calc(0.8 * var(--dots)), transparent calc(1.4 * var(--dots))) 0 0 / calc(26 * var(--dots)) calc(26 * var(--dots));
+  -webkit-mask-image: radial-gradient(ellipse 36% 80% at 76% 46%, #000 30%, transparent);
+  mask-image: radial-gradient(ellipse 36% 80% at 76% 46%, #000 30%, transparent);
+  pointer-events: none;
+}
+
+.dark .vm-hero::before {
+  opacity: 0.85;
+}
+
+@media (max-width: 1023px) {
+  .vm-hero::before {
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 90% 85%, #000 10%, transparent);
+    mask-image: radial-gradient(ellipse 80% 60% at 90% 85%, #000 10%, transparent);
+  }
+}
+
+/* Only holds the icons */
+.wb-icons {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* The drawing replaces the one of Virtualmin, which is wider than its column */
+@media (min-width: 1024px) {
+  .vm-stage {
+    grid-template-columns: minmax(0, 1fr) clamp(516px, 25.4vw + 256px, 640px);
+    column-gap: clamp(24px, 4.3vw - 20px, 45px);
+  }
+}
+
+/* Below 1024px the drawing is hidden, as on the other sites, and the hero is
+   one screen tall. The stage needs no room for a robot, which Webmin has not. */
+@media (max-width: 1023px) {
+  .page-index .vm-hero {
+    --wb-indigo: 70% 45% at 100% 12%;
+    --wb-sky: 70% 40% at 0% 100%;
+    --wb-blue: 90% 60% at 70% 80%;
+  }
+
+  .vm-stage {
+    padding-bottom: 0;
+  }
+}
+
+/* Quiet text needs a little more light on this blue */
+.vm-hero .vm-release {
+  color: #cfdcf6;
+}
+
+.vm-release span {
+  border-left-color: #ffffff3d;
+}
+
+/* The logo in the bar at the bottom of the first screen */
+.page-index .index-page-intro-container ~ header:not(.header-sticky) .logo > a > svg path {
+  fill: #0a43ad;
+}
+
+.page-index .dark .index-page-intro-container ~ header:not(.header-sticky) .logo > a > svg path {
+  fill: #5b93f5;
+}
+
+/* This footer has no robot above it */
+.page-index body > .main {
+  padding-bottom: var(--vm-space);
+}
+
+.page-index .post-content :is(h1, h2) {
+  font-family: "Roboto Condensed", "Roboto", sans-serif;
+}
+
+.page-index .post-content .vm-facts a {
+  color: var(--vm-accent);
+}
+
+/* Three ways to work on a configuration file: the text on the left, an example
+   card with three tabs on the right. The terminal and the File Manager in it are
+   in preview.css. */
+.wb-story {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 17fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.page-index .post-content .wb-story h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 3.3vw, 2.75rem);
+  line-height: 1.04;
+}
+
+.page-index .post-content .wb-story p {
+  max-width: 46ch;
+  font-size: 18px;
+}
+
+.page-index .post-content .wb-story .vm-pill {
+  margin-block: 24px 20px;
+}
+
+.page-index .post-content .wb-story .vm-facts {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* The same look as the other cards on the page */
+.wb-config {
+  --wb-pad: 22px;
+  --wb-pick: #e8f0fe;
+  --wb-tag: #e9ebee;
+  --wb-field: #fff;
+  --wb-foot: #f9fafc;
+  --wb-switch: #8b95a5;
+  --wb-old: #b3261e;
+  --wb-old-bg: #fdecec;
+  --wb-new: #12703c;
+  --wb-new-bg: #e4f7ec;
+  --wb-screen: linear-gradient(#0d1636, #080f2b);
+  --wb-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--vm-line);
+  border-radius: 18px;
+  background: var(--vm-surface);
+  box-shadow: 0 1px 2px #1118270f, 0 26px 50px -30px #11182738;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.dark .wb-config {
+  --wb-pick: #8ab4ff24;
+  --wb-tag: #35393f;
+  --wb-field: #17191d;
+  --wb-foot: transparent;
+  --wb-switch: #69717d;
+  --wb-old: #ff9a94;
+  --wb-old-bg: rgba(248, 113, 113, 0.13);
+  --wb-new: #7fe0a8;
+  --wb-new-bg: rgba(44, 196, 111, 0.14);
+  --wb-screen: #17181b;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 30px 60px -32px #000;
+}
+
+.wb-config :focus-visible {
+  outline: 2px solid var(--vm-accent);
+  outline-offset: 2px;
+}
+
+.wb-config button .vm-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+/* Tabs */
+.wb-config-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding-inline: 12px var(--wb-pad);
+  border-bottom: 1px solid var(--vm-line);
+}
+
+.wb-config-tabs > div {
+  display: flex;
+  gap: 4px;
+}
+
+.wb-config-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: 9px;
+  color: var(--vm-copy);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wb-config-tabs button:hover {
+  color: var(--vm-ink);
+}
+
+.wb-config-tabs [aria-selected="true"],
+.wb-config-tabs [aria-selected="true"]:hover {
+  background: var(--wb-pick);
+  color: var(--vm-accent);
+}
+
+.wb-config-tabs em {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--wb-tag);
+  font-size: 11px;
+  font-style: normal;
+}
+
+/* All tabs are in the same place and only one is visible, so the tallest of them
+   decides the height of the card and it never changes */
+.wb-panel {
+  display: grid;
+  grid-area: 2 / 1;
+  grid-template-rows: auto minmax(270px, 1fr) auto;
+  min-width: 0;
+}
+
+.wb-panel[hidden] {
+  visibility: hidden;
+}
+
+.wb-config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  min-height: 60px;
+  padding-inline: var(--wb-pad);
+  border-bottom: 1px solid var(--vm-line);
+}
+
+.wb-config-row .wb-path {
+  color: var(--vm-ink);
+  white-space: nowrap;
+  font: 13.5px/1.4 var(--wb-mono);
+}
+
+.wb-config-main {
+  position: relative;
+  min-width: 0;
+}
+
+.wb-config-foot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 75px;
+  border-top: 1px solid var(--vm-line);
+  background: var(--wb-foot);
+}
+
+.wb-config-foot > :is(div, button) + :is(div, button) {
+  border-left: 1px solid var(--vm-line);
+}
+
+.wb-config-foot > div {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding-inline: var(--wb-pad);
+}
+
+.wb-config-foot span {
+  font-size: 13px;
+}
+
+.wb-config-foot strong {
+  color: var(--vm-ink);
+  font: 500 19px/1.3 var(--wb-mono);
+  letter-spacing: -0.01em;
+}
+
+.wb-config-foot > div:first-child strong {
+  color: var(--vm-accent);
+}
+
+/* The one that ran last, or has its dialog open, is blue */
+.wb-config-foot button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--vm-ink);
+  font-weight: 500;
+}
+
+.wb-config-foot button:hover {
+  background: color-mix(in srgb, var(--vm-ink) 5%, transparent);
+}
+
+.wb-config-foot :is(.on, [aria-expanded="true"]) {
+  color: var(--vm-accent);
+}
+
+.wb-config-foot button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.wb-config-foot button:last-child:focus-visible {
+  border-bottom-right-radius: 16px;
+}
+
+.wb-config-foot button:first-child:focus-visible {
+  border-bottom-left-radius: 16px;
+}
+
+.wb-config-run button {
+  font: 500 13.5px/1 var(--wb-mono);
+}
+
+/* Settings */
+.wb-config-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+}
+
+.wb-config-settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 60px;
+  padding-inline: var(--wb-pad);
+}
+
+.wb-config-settings label + label {
+  border-left: 1px solid var(--vm-line);
+}
+
+.wb-config-settings select {
+  flex: none;
+  width: 74px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--vm-accent);
+  border-color: color-mix(in srgb, var(--vm-accent) 60%, transparent);
+  border-radius: 8px;
+  background: var(--wb-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23171d28' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") right 11px center / 12px no-repeat;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vm-accent) 14%, transparent);
+  color: var(--vm-ink);
+  font: 500 14px/1 "Roboto", sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.dark .wb-config-settings select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23f3f5f8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* iPhones and iPads enlarge the page for smaller text */
+@media (pointer: coarse) {
+  .wb-config-settings select {
+    font-size: 16px;
+  }
+}
+
+/* The switch is a checkbox: its background is the track, its dot the knob */
+.wb-config-settings input {
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: var(--wb-switch);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.wb-config-settings input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.wb-config-settings input:checked {
+  background: #0b46c9;
+}
+
+.wb-config-settings input:checked::before {
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wb-config-settings input,
+  .wb-config-settings input::before {
+    transition: background-color 0.15s, transform 0.15s;
+  }
+}
+
+/* The file. There is room for nine lines: seven, and one more for each setting. */
+.wb-config-file {
+  padding-block: 13px;
+  color: var(--vm-ink);
+  font: 13.5px/27px var(--wb-mono);
+}
+
+.wb-line {
+  display: grid;
+  grid-template-columns: 20px 20px minmax(0, 1fr);
+  height: 27px;
+  padding-inline: var(--wb-pad);
+  white-space: pre;
+}
+
+.wb-line i {
+  color: var(--vm-copy);
+  font-style: normal;
+  opacity: 0.65;
+}
+
+.wb-line span {
+  grid-column: 3;
+}
+
+.wb-line b {
+  font-weight: 700;
+}
+
+.wb-comment {
+  color: var(--vm-copy);
+}
+
+/* Two rows for one line: as it was, and as it becomes */
+.wb-edit:not([data-changed]) .wb-line:last-child {
+  display: none;
+}
+
+.wb-edit[data-changed] .wb-line {
+  background: var(--wb-old-bg);
+  color: var(--wb-old);
+}
+
+.wb-edit[data-changed] .wb-line:last-child {
+  background: var(--wb-new-bg);
+  color: var(--wb-new);
+}
+
+.wb-edit[data-changed] i {
+  color: inherit;
+  opacity: 1;
+}
+
+.wb-edit[data-changed] .wb-line::after {
+  content: "−";
+  grid-area: 1 / 2;
+}
+
+.wb-edit[data-changed] .wb-line:last-child::after {
+  content: "+";
+}
+
+/* File Manager. The list has room for one more file, the archive. */
+.wb-config .wb-files {
+  --fm-pad: var(--wb-pad);
+  --fm-head: 32px;
+  --fm-row: 34px;
+  --fm-size: 96px;
+  --fm-mode: 78px;
+  --fm-ink: var(--vm-ink);
+  --fm-dim: var(--vm-copy);
+  --fm-faint: var(--vm-copy);
+  --fm-icon: var(--vm-copy);
+  --fm-line: var(--vm-line);
+  --fm-rule: var(--vm-line);
+  --fm-hover: color-mix(in srgb, var(--vm-ink) 4%, transparent);
+  --fm-pick: var(--wb-pick);
+  --fm-pick-ink: var(--vm-accent);
+  --fm-new: var(--wb-new);
+  --fm-button: var(--vm-ink);
+  --fm-button-line: var(--vm-rule);
+  --fm-button-hover: var(--fm-hover);
+  --fm-go: #0b46c9;
+  --fm-go-hover: #0a3dae;
+  --fm-go-off: #0b46c973;
+  --fm-go-off-ink: #fff;
+  --fm-bar: var(--wb-foot);
+  --fm-box: var(--vm-surface);
+  --fm-box-line: var(--vm-rule);
+  --fm-box-rule: var(--vm-line);
+  --fm-box-shadow: 0 18px 40px -14px #11182766;
+  --fm-box-tick: var(--wb-switch);
+  --fm-close: var(--vm-copy);
+  --fm-field: var(--wb-field);
+  --fm-field-line: var(--vm-rule);
+  --fm-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237b8594' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4.2 4 4 4-4'/%3E%3C/svg%3E");
+  --fm-number: color-mix(in srgb, var(--vm-copy) 65%, transparent);
+  --fm-word: var(--vm-accent);
+  --fm-path: var(--vm-accent);
+  --fm-note: var(--vm-copy);
+}
+
+.dark .wb-config .wb-files {
+  --fm-box: #2b2e33;
+  --fm-box-shadow: 0 18px 40px -12px #000c;
+}
+
+/* Roboto has no bold weight on this site */
+.wb-config .wb-files .wb-list td > [aria-pressed="true"] {
+  font-weight: 500;
+}
+
+/* The rule of the footer is right below it */
+.wb-config .wb-files .wb-archive td {
+  box-shadow: none;
+}
+
+.wb-config .wb-editor {
+  inset: 0;
+}
+
+.wb-config .wb-dialog {
+  inset: 11px 12px auto;
+  max-width: 372px;
+  margin-inline: auto;
+}
+
+.wb-config .wb-code {
+  padding: 13px var(--wb-pad) 0;
+  font: 13.5px/27px var(--wb-mono);
+}
+
+.wb-config .wb-code li {
+  height: 27px;
+}
+
+.wb-config .wb-code li::before {
+  width: 20px;
+}
+
+.wb-config .wb-code .wb-cursor {
+  background: var(--vm-ink);
+}
+
+/* Terminal: dark in both modes */
+.wb-config .wb-screen {
+  position: absolute;
+  inset: 0;
+  padding: 13px var(--wb-pad);
+  background: var(--wb-screen);
+  color: #dfe7f8;
+  font: 13px/25px var(--wb-mono);
+  scrollbar-color: #ffffff40 transparent;
+  scrollbar-width: thin;
+}
+
+/* The name of the server has a hyphen, where a long command would break it */
+.wb-config .wb-prompt {
+  white-space: nowrap;
+}
+
+.wb-config .wb-screen:has(input:focus-visible) {
+  outline: 2px solid #9cc3ff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 960px) {
+  .wb-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: only names in the tabs, and the settings stack */
+@media (max-width: 560px) {
+  .page-index .post-content .wb-story h2 {
+    font-size: clamp(1.75rem, 8vw, 2rem);
+  }
+
+  .page-index .post-content .wb-story p:not(.vm-facts) {
+    font-size: 17px;
+  }
+
+  .wb-config {
+    --wb-pad: 16px;
+  }
+
+  .wb-config-tabs {
+    padding-inline: 8px;
+  }
+
+  .wb-config-tabs > div {
+    flex: 1;
+  }
+
+  .wb-config-tabs button {
+    flex: auto;
+    justify-content: center;
+  }
+
+  .wb-config-tabs :is(svg, em) {
+    display: none;
+  }
+
+  .wb-config-row {
+    flex-wrap: wrap;
+    align-content: center;
+    font-size: 13px;
+  }
+
+  .wb-config-row .wb-path {
+    font-size: 12.5px;
+  }
+
+  .wb-config-settings {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: inherit;
+  }
+
+  .wb-config-settings label {
+    min-height: 54px;
+  }
+
+  .wb-config-settings label + label {
+    border-top: 1px solid var(--vm-line);
+    border-left: 0;
+  }
+
+  .wb-config-file,
+  .wb-config .wb-code {
+    font-size: clamp(10.5px, 3.4vw, 13.5px);
+  }
+
+  .wb-config .wb-files {
+    --fm-size: 66px;
+    --fm-mode: 58px;
+  }
+
+  .wb-config .wb-screen {
+    font-size: 12.5px;
+  }
+
+  .wb-config-foot > div {
+    padding-inline: 14px;
+  }
+
+  .wb-config-foot span {
+    font-size: 12.5px;
+  }
+
+  .wb-config-foot strong {
+    font-size: 17px;
+  }
+}
+
+/* The dashboard, in the frame the other sites use around their gallery */
+.page-index .post-content a.screenshot-entry {
+  box-sizing: border-box;
+  aspect-ratio: 2748 / 1370;
+  max-width: 960px;
+  margin: 24px auto 0;
+  border: 1px solid #b8b8b8;
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -28px #11182766;
+}
+
+.page-index .dark .post-content a.screenshot-entry {
+  border-color: #0a0a0a;
+  box-shadow: none;
+}
+
+/* Module lists: the usual cards, with links in place of a sentence */
+.page-index .post-content .wb-modules ul {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.page-index .post-content .wb-modules li {
+  margin: 0;
+}
+
+.page-index .post-content .wb-modules li a {
+  display: block;
+  padding-block: 4px;
+  box-shadow: none;
+  color: var(--vm-copy);
+}
+
+.page-index .post-content .wb-modules li a:is(:hover, :focus-visible) {
+  color: var(--vm-accent);
+}
+
+/* Eight cards fill rows of four or two, never of three */
+.page-index .post-content .vm-features {
+  --vm-columns: 4;
+}
+
+@media (max-width: 1100px) {
+  .page-index .post-content .vm-features {
+    --vm-columns: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-index .post-content .vm-features {
+    --vm-columns: 1;
+  }
+}
+
+/* The band about the source code uses the page's own blue */
+.page-index .vm-cloudmin {
+  --vm-accent: #0b46c9;
+}
+
+.page-index .dark .vm-cloudmin {
+  --vm-accent: #8ab4ff;
+}
+
+/* The mark sits lower in the icon font than the logos do */
+.vm-tile.wm-github::before {
+  transform: translateY(-2px);
+}
+
+/* Each product keeps its own colour */
+.wb-products h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: none;
+  color: inherit;
+}
+
+.wb-products .vm-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 25px;
+}
+
+.wb-usermin {
+  --vm-accent: #0f7d3a;
+}
+
+.wb-virtualmin {
+  --vm-accent: #0b50f2;
+}
+
+.wb-cloudmin {
+  --vm-accent: #c95014;
+}
+
+.dark .wb-usermin {
+  --vm-accent: #5fd08a;
+}
+
+.dark .wb-virtualmin {
+  --vm-accent: #8ab4ff;
+}
+
+.dark .wb-cloudmin {
+  --vm-accent: #ff994f;
+}
+
+/* Install block: blue like the hero, or graphite in dark mode, with a white
+   button and the command across the full width */
+.page-index .post-content .wb-install {
+  --vm-pro-from: #0d47ad;
+  --vm-pro-to: #093685;
+  --vm-pro-line: #ffffff1f;
+  --vm-pro-glow: 130, 175, 255;
+  row-gap: 22px;
+  color: #d9e4fb;
+}
+
+.page-index .dark .post-content .wb-install {
+  --vm-pro-from: #2b2f37;
+  --vm-pro-to: #24272d;
+  --vm-pro-line: #3d424b;
+  --vm-pro-glow: 138, 180, 255;
+  color: #c3c8d1;
+}
+
+.page-index .post-content .wb-install > a {
+  background: #fff;
+  box-shadow: 0 10px 28px -10px rgba(0, 12, 50, 0.6);
+  color: #0a3d9b;
+}
+
+.page-index .post-content .wb-install > a:hover {
+  background: #e4edff;
+}
+
+.page-index .dark .post-content .wb-install > a {
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.6);
+  color: #1d1e20;
+}
+
+.page-index .dark .post-content .wb-install > a:hover {
+  background: #e6e7ea;
+}
+
+.page-index .post-content .wb-install h2 {
+  max-width: none;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.page-index .post-content .wb-install p {
+  max-width: 64ch;
+}
+
+.page-index .post-content .wb-install .install-command {
+  --link: #fff;
+  --content: #d9e4fb;
+  --border: #ffffff4d;
+  --block-read-bg: #ffffff26;
+  grid-column: 1 / -1;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.page-index .post-content .wb-install .install-command__command {
+  padding: 14px 72px 14px 16px;
+  border-radius: 10px;
+  background: #050b22c7;
+}
+
+.page-index .dark .post-content .wb-install .install-command {
+  --content: #c3c8d1;
+}
+
+.page-index .dark .post-content .wb-install .install-command__command {
+  background: #17181b;
+}
+
+/* News: titles with their dates, two columns on wide screens */
+.page-index .post-content .wb-news ol {
+  columns: 2;
+  column-gap: 48px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-index .post-content .wb-news li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  break-inside: avoid;
+  margin: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--vm-line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.page-index .post-content .wb-news li a {
+  box-shadow: none;
+  color: var(--vm-ink);
+  font-weight: 500;
+}
+
+.page-index .post-content .wb-news li a:is(:hover, :focus-visible) {
+  color: var(--vm-accent);
+}
+
+.wb-news time {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Links to the other pages, and to the older news at the end of the row */
+.wb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.page-index .post-content .wb-links .btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--vm-button-pad);
+  border: 1px solid var(--vm-rule);
+  border-radius: 99px;
+  background: none;
+  box-shadow: none;
+  color: var(--vm-ink);
+  font-size: var(--vm-button-font);
+  font-weight: 500;
+}
+
+.page-index .post-content .wb-links .btn:is(:hover, :focus-visible) {
+  border-color: var(--vm-accent);
+  color: var(--vm-accent);
+}
+
+.wb-links .vm-pill {
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .page-index .post-content .wb-news ol {
+    columns: 1;
+  }
+}
+
+@media (max-width: 660px) {
+  .page-index .post-content a.screenshot-entry {
+    border-radius: 9px;
+  }
+
+  .wb-links .vm-pill {
+    margin-left: 0;
+  }
+}

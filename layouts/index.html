@@ -1,0 +1,58 @@
+{{- /* The first page is the landing page: content/_index.md, then the latest
+       posts. The next pages list older posts, as in the PaperMod theme. */ -}}
+{{- define "main" }}
+{{- $posts := partial "home_posts.html" . }}
+{{- if eq $posts.PageNumber 1 }}
+<article class="post-single">
+    <div class="post-content">
+        {{ .Content }}
+        <!-- NEWS -->
+        <section class="wb-news" aria-labelledby="latest-releases">
+            <div class="vm-head">
+                <div>
+                    <span class="vm-badge">News</span>
+                    <h2 id="latest-releases">Latest releases</h2>
+                </div>
+            </div>
+            <ol>
+                {{- range $posts.Pages }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></li>
+                {{- end }}
+            </ol>
+            <nav class="wb-links" aria-label="More pages">
+                {{ partial "main-buttons.html" . }}
+                {{ if $posts.HasNext -}}
+                <a class="vm-pill" href="{{ $posts.Next.URL | absURL }}">Older releases
+                    <svg class="vm-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </a>
+                {{- end }}
+            </nav>
+        </section>
+        <!-- END NEWS -->
+    </div>
+</article>
+{{- else }}
+{{- range $posts.Pages }}
+<article class="post-entry">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">{{ .Title }}</h2>
+  </header>
+  <div class="entry-content">
+    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+  </div>
+  <footer class="entry-footer">
+    {{- partial "post_meta.html" . -}}
+  </footer>
+  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="{{ $posts.Prev.URL | absURL }}">«&nbsp;{{ i18n "prev_page" }}&nbsp;</a>
+    {{- if $posts.HasNext }}
+    <a class="next" href="{{ $posts.Next.URL | absURL }}">{{ i18n "next_page" }}&nbsp;&nbsp;»</a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end }}
+{{- end }}

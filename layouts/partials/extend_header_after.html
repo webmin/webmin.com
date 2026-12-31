@@ -1,0 +1,3 @@
+{{ if and .IsHome (eq (partial "home_posts.html" .).PageNumber 1) }}
+{{ partial "landing_script.html" . }}
+{{ end }}

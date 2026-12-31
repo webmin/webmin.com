@@ -1,0 +1,4 @@
+{{- /* The posts of the homepage, split into pages. The first page is the landing
+       page; the next ones are plain lists. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- return .Paginate (where $pages "Params.hiddenInHomeList" "!=" "true") }}

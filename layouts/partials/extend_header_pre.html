@@ -1,0 +1,30 @@
+{{ if and .IsHome (eq (partial "home_posts.html" .).PageNumber 1) }}
+{{- /* The shared head loads Roboto Condensed at 200, 400 and 700; the headline is 600. */ -}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600&display=swap">
+{{- /* The drawing: hero-thirty or hero-glass, set by params.index.hero. Its styles
+       come after the main ones. */ -}}
+{{ $hero := printf "hero-%s" site.Params.index.hero }}
+{{ $css := resources.Get (printf "css/%s.css" $hero) | resources.Minify | fingerprint }}
+<link crossorigin="anonymous" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" rel="stylesheet">
+{{- /* Keep the Webmin builder and the widget together. Without the builder,
+       the shared widget would offer the Virtualmin installer. */ -}}
+{{- $scripts := slice (resources.Get "js/extended/install-command-webmin.js")
+                      (resources.Get "js/extended/install-command.js")
+                      (resources.Get "js/extended/preview.js")
+                      (resources.Get "js/extended/config-file.js") }}
+{{- if eq site.Params.index.hero "glass" }}
+    {{- $scripts = $scripts | append (resources.Get "js/extended/hero-glass.js") }}
+{{- end }}
+{{- $script := $scripts | resources.Concat "js/landing.js" | resources.Minify | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ partial "landing_icons.html" . }}
+<section class="index-page-intro-container vm-hero" aria-labelledby="vm-title">
+    <div class="vm-stage">
+        {{ $releases := where site.RegularPages "Params.tags" "intersect" (slice "webmin-changelog") }}
+        {{ $latest := index (sort $releases "Date" "desc") 0 }}
+        {{ $version := index (findRE "[0-9]+\\.[0-9]+" $latest.Title 1) 0 }}
+        {{ partial "hero_lead.html" (dict "release" $latest "version" $version) }}
+        {{ partial (printf "%s.html" $hero) . }}
+    </div>
+</section>
+{{ end }}

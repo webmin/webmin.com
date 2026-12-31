@@ -1,0 +1,35 @@
+<!-- MODULES -->
+{{- /* The page about the documentation lists all guides in its menu */ -}}
+{{- $guides := where site.RegularPages "Path" "like" "^/docs/modules/" }}
+<section class="vm-features" aria-labelledby="webmin-modules">
+    <div class="vm-head">
+        <div>
+            <span class="vm-badge">What’s inside</span>
+            <h2 id="webmin-modules">A module for every job</h2>
+            <p>Each module looks after one part of your server. Use the ones that come with Webmin, give every administrator only the modules they need, or write your own.</p>
+        </div>
+        <a class="vm-pill" href="/docs/#modules">Browse {{ len $guides }} module guides
+            <svg class="vm-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+    </div>
+    <div class="vm-grid wb-modules">
+        {{ range .Page.Params.modules }}
+        <div>
+            <span class="vm-tile" aria-hidden="true"><svg class="vm-icon" viewBox="-8 -8 16 16"><use href="#vm-i-{{ .icon }}"/></svg></span>
+            <h3>{{ .title }}</h3>
+            <ul>
+                {{ range .pages }}
+                {{ $path := . }}
+                {{ if not (hasPrefix $path "/") }}{{ $path = printf "/docs/modules/%s" $path }}{{ end }}
+                {{ with site.GetPage $path }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{ else }}
+                {{ errorf "content/_index.md lists %q, which has no page" $path }}
+                {{ end }}
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+    </div>
+</section>
+<!-- END MODULES -->

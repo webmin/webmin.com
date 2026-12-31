@@ -230,6 +230,15 @@
         }
     });
 
+    // The open menu moves with the homepage header until it sticks to the top.
+    if (document.querySelector(".vm-hero")) {
+        window.addEventListener("scroll", function () {
+            if (hmenuLinkText.classList.contains("active")) {
+                hmenuResize();
+            }
+        });
+    }
+
     // Resize actions for the page
     window.addEventListener("resize", function () {
         hmenuResize();

@@ -1,0 +1,44 @@
+{{- /* Text column of a hero: release badge, headline, buttons and figures, from
+       params.index in config.yml. release: page of the latest release; version:
+       its number. */ -}}
+        <div class="vm-lead">
+            <a href="{{ .release.RelPermalink }}" class="vm-release">
+                <i aria-hidden="true"></i>
+                <strong>{{ site.Params.title }} {{ .version }}</strong>
+                <span>Latest release</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <h1 id="vm-title">
+                {{ site.Params.index.slogan | replaceRE "^(\\S+\\s+\\S+\\s+\\S+)\\s+(.+)$" "<span>$1</span> <span>$2</span>" | safeHTML }}
+            </h1>
+            <p>{{ site.Params.index.subSlogan }}</p>
+            <div class="vm-actions">
+                {{ range site.Params.index.buttons }}
+                {{- if .stars }}
+                {{- /* The number comes from GitHub when the site is built, once a day.
+                       If anything goes wrong with that, the fallback is used. */ -}}
+                {{- $url := printf "https://api.github.com/repos/%s" .stars.repo }}
+                {{- $options := dict "key" (printf "%s %s" $url (now.Format "2006-01-02")) "timeout" "10s" }}
+                {{- $live := try (index (resources.GetRemote $url $options | transform.Unmarshal) "stargazers_count" | int) }}
+                {{- $stars := lang.FormatNumber 0 (or $live.Value .stars.fallback) }}
+                <a href="{{ .url }}" class="vm-ghost vm-stars" aria-label="{{ $stars }} {{ .text }}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.6 6.8-.8Z"/></svg>
+                    <span>{{ $stars }} <small>{{ .text }}</small></span>
+                </a>
+                {{- else }}
+                <a href="{{ .url }}" class="vm-{{ if eq .class "danger" }}primary{{ else }}ghost{{ end }}">
+                    {{ .text }}
+                    {{ with .badge }}<em>{{ . }}</em>{{ end }}
+                    {{ if .arrow }}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>{{ end }}
+                </a>
+                {{- end }}
+                {{ end }}
+            </div>
+            {{ with site.Params.index.stats }}
+            <div class="vm-stats">
+                {{ range . }}
+                <div><strong>{{ .value }}</strong><small>{{ .label }}</small></div>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>

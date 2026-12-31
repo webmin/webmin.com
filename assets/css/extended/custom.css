@@ -2870,3 +2870,61 @@ body>.main {
 /*
  * Top progress. End.
  */
+
+/*
+ * Landing pages. Start.
+ * A landing page puts its intro on the first screen, with the navigation bar
+ * at the bottom of it. The bar sticks to the top once the page is scrolled.
+ */
+html:not(.page-index) .index-page-intro-container {
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .page-index>body>header:not(.header-sticky) .nav {
+    max-width: calc(100% - var(--gap) * 2);
+  }
+}
+
+.page-index .index-page-intro-container~header:not(.header-sticky) {
+  background-color: var(--main-bg);
+  box-shadow: none;
+}
+
+.page-index .index-page-intro-container~header:not(.header-sticky) #menu span:not(.wm),
+.page-index .index-page-intro-container~header:not(.header-sticky) #menu a {
+  color: var(--primary)
+}
+
+.page-index .dark .index-page-intro-container~header:not(.header-sticky) {
+  box-shadow: none;
+}
+
+.page-index .index-page-intro-container {
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  z-index: 99;
+  align-items: center;
+  justify-content: center;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+  grid-gap: 1.333rem;
+  place-items: center;
+  place-content: center;
+  position: relative;
+}
+
+.page-index .index-page-intro-container>* {
+  z-index: 12;
+}
+
+/* Go up button */
+.page-index [href="#top"] {
+  display: none;
+}
+/*
+ * Landing pages. End.
+ */

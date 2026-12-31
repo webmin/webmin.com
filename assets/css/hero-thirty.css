@@ -1,0 +1,109 @@
+/* The drawing in Webmin's hero: a 30 made of module icons, on 8 rows of 13
+   tiles. The markup is in hero-thirty.html. It looks the same in light and dark
+   mode. Below 1024px the hero shows only its text and the dots. */
+
+.wb-thirty {
+  display: none;
+  width: 85%;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .wb-thirty {
+    display: block;
+  }
+}
+
+.wb-tiles {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2.4px;
+  /* The tilt moves the 30 a little to the right. The shift puts it back in the
+     centre and over the start of the caption. */
+  transform: translateX(-1.1%) perspective(1184px) rotateY(-7deg) rotateX(3deg);
+}
+
+.wb-tiles span {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+
+.wb-tiles span:empty {
+  border: 1px solid #ffffff09;
+}
+
+.wb-tiles span:not(:empty) {
+  background: linear-gradient(160deg, #fff, #e9eefb);
+  box-shadow: 0 8px 16px -6px #000820b3;
+}
+
+.wb-tiles img {
+  width: 70%;
+  height: 70%;
+  pointer-events: none;
+}
+
+/* The name of the module under the pointer. It lines up with its tile near the
+   sides, where a long name would leave the window or cover the text. */
+.wb-tiles [data-name]:hover {
+  z-index: 1;
+  transform: translateY(-3px) scale(1.14);
+}
+
+.wb-tiles [data-name]:hover::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: #071238f2;
+  box-shadow: 0 8px 18px -6px #000820cc;
+  color: #fff;
+  font: 500 12px/18px "Roboto", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wb-tiles :is(:nth-child(13n + 1), :nth-child(13n + 2)):hover::after {
+  left: 0;
+  transform: none;
+}
+
+.wb-tiles :is(:nth-child(13n + 12), :nth-child(13n)):hover::after {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wb-tiles [data-name] {
+    transition: transform 0.16s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-tiles [data-name]:hover {
+    transform: none;
+  }
+}
+
+.wb-caption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 34px 0 0;
+  color: #c3d2f8;
+  font: 400 15px/22px "Roboto", sans-serif;
+  white-space: nowrap;
+}
+
+.wb-caption b {
+  color: #fff;
+  font: 600 21px/24px "Roboto Condensed", "Roboto", sans-serif;
+}

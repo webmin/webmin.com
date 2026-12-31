@@ -1,0 +1,1452 @@
+/* Landing page of virtualmin.com and webmin.com: the hero, then the sections
+   under the navigation. Webmin's own colours and sections are in landing_.css. */
+
+/* Navy plate shared by the hero and the closing block: the brand's deep blue
+   from top to bottom, with a darker core behind the text. Dark mode uses the
+   same plate a little darker. The hex version serves browsers without oklch
+   gradients. */
+.page-index {
+    --vm-plate: radial-gradient(ellipse 110% 68% at 38% 44%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 54%, transparent 85%), linear-gradient(to bottom, #0e1442 0%, #0a0e30 45%, #070a20 100%);
+}
+
+.page-index .dark {
+    --vm-plate: radial-gradient(ellipse 110% 68% at 38% 44%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.12) 54%, transparent 85%), linear-gradient(to bottom, #0b1036 0%, #070a26 45%, #04061a 100%);
+}
+
+@supports (background: linear-gradient(in oklch, #000, #fff)) {
+    .page-index {
+        --vm-plate: radial-gradient(ellipse 110% 68% at 38% 44%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 54%, transparent 85%), linear-gradient(to bottom in oklch, oklch(23% 0.11 265) 0%, oklch(17.5% 0.09 264) 45%, oklch(12% 0.065 262) 100%);
+    }
+
+    .page-index .dark {
+        --vm-plate: radial-gradient(ellipse 110% 68% at 38% 44%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.12) 54%, transparent 85%), linear-gradient(to bottom in oklch, oklch(20% 0.1 265) 0%, oklch(15% 0.08 264) 45%, oklch(10.5% 0.055 262) 100%);
+    }
+}
+
+/* On windows larger than a 1512 x 760 one, the whole landing page is enlarged
+   in proportion. Everything uses this one factor, which is never below 1.
+   Sizes based on the window height are divided by it, because the enlarged
+   parts multiply them again. Browsers without support keep a factor of 1. */
+.page-index {
+    --page-scale: 1;
+}
+
+@supports (zoom: max(1, min(tan(atan2(100vw, 1512px)), tan(atan2(100svh, 760px))))) {
+    .page-index {
+        --page-scale: max(1, min(tan(atan2(100vw, 1512px)), tan(atan2(100svh, 760px))));
+    }
+
+    /* None of these is inside another */
+    .page-index :is(.vm-stage, body > .header, body > .main, body > .footer) {
+        zoom: var(--page-scale);
+    }
+}
+
+.page-index #menu .hmenu-panel .hmenu-drop-down {
+    max-height: calc(80vh / var(--page-scale));
+}
+
+/* Keep the sticky header in the page flow, just below the hero. */
+.page-index .vm-hero {
+    display: block;
+    --nav-height: calc((var(--header-height) + 2px) * var(--page-scale));
+    height: calc(100vh - var(--nav-height));
+    height: calc(100svh - var(--nav-height));
+    --vm-glow-size: 90% 60%;
+    --vm-glow-at: 88% 30%;
+    background:
+        radial-gradient(ellipse var(--vm-glow-size) at var(--vm-glow-at), rgba(72, 132, 255, 0.2) 0%, rgba(72, 132, 255, 0.11) 38%, rgba(72, 132, 255, 0.04) 70%, transparent 100%),
+        var(--vm-plate);
+    color: #f7f8fb;
+    overflow: hidden auto;
+    scrollbar-width: none;
+}
+
+.page-index .dark .vm-hero {
+    background:
+        radial-gradient(ellipse var(--vm-glow-size) at var(--vm-glow-at), rgba(72, 132, 255, 0.18) 0%, rgba(72, 132, 255, 0.1) 38%, rgba(72, 132, 255, 0.035) 70%, transparent 100%),
+        var(--vm-plate);
+}
+
+/* Below 1024px the hero is one column of text with a flat robot in the corner.
+   From there up the drawing takes the right side instead (see the end of the
+   hero rules). Everything is centred above the navigation bar. */
+.vm-stage {
+    position: relative;
+    box-sizing: border-box;
+    width: min(90%, 1400px);
+    min-height: 100%;
+    margin-inline: auto;
+    display: grid;
+    align-items: center;
+}
+
+.vm-lead {
+    position: relative;
+    z-index: 1;
+    padding-block: 12px;
+    /* The headline, buttons and figures follow the width of this column */
+    container: vm-lead / inline-size;
+}
+
+.vm-hero a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color .18s, color .18s, border-color .18s;
+}
+
+.vm-hero a:focus-visible {
+    outline: 2px solid #9cc3ff;
+    outline-offset: 5px;
+}
+
+.vm-hero a svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Release badge: a pill whose dot pulses slowly */
+.vm-hero .vm-release {
+    padding: 5px 11px;
+    border: 1px solid #ffffff1f;
+    border-radius: 99px;
+    background: #ffffff0a;
+    font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #b8c0ce;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.vm-release i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+.vm-release strong {
+    font-weight: 600;
+    color: #4ade80;
+}
+
+.vm-release span {
+    border-left: 1px solid #3a4470;
+    padding-left: 12px;
+    margin-left: 2px;
+}
+
+.vm-hero .vm-release svg {
+    width: 15px;
+}
+
+/* Condensed headline a step lighter and
+   set tighter */
+.vm-hero h1 {
+    font-family: "Roboto Condensed", "Roboto", sans-serif;
+    margin: clamp(14px, 2.8svh, 30px) 0 0;
+    color: #fff;
+    font-size: 44px;
+    font-size: clamp(32px, 11.4cqi, 44px);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: .98;
+    text-wrap: balance;
+}
+
+.vm-lead p {
+    margin: clamp(12px, 2.4svh, 28px) 0 0;
+    font-size: 18px;
+    font-size: clamp(18px, 3.7cqi, 22px);
+    line-height: 1.45;
+    font-weight: 300;
+    color: #e2e6ed;
+    text-wrap: pretty;
+}
+
+/* Pill buttons: all three on one row wherever they fit, otherwise one per row,
+   each at its own width and aligned left. Never a mix of the two. */
+.vm-actions {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: clamp(20px, 4.4svh, 48px);
+    font-size: var(--vm-button-font);
+    font-weight: 500;
+}
+
+.vm-actions a {
+    box-sizing: border-box;
+    height: 40px;
+    padding-inline: var(--vm-button-pad);
+    border-radius: 99px;
+    white-space: nowrap;
+}
+
+/* The main button is the brand red with white text */
+.vm-actions .vm-primary {
+    background-color: #e5122e;
+    color: #fff;
+    box-shadow: 0 10px 28px -10px rgba(229, 18, 46, 0.55);
+}
+
+.vm-actions .vm-primary:hover {
+    background-color: #f31f3b;
+}
+
+.vm-actions .vm-primary:active {
+    background-color: #d10f29;
+}
+
+.vm-actions .vm-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.vm-actions .vm-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.vm-hero .vm-release:hover {
+    color: white;
+    border-color: #ffffff3d;
+    background: #ffffff14;
+}
+
+/* The drawing leans a few pixels away from the pointer. The platform ends
+   5.3% inside the drawing's frame on both sides, so the frame reaches past its
+   column by that much and the platform lines up with the right margin. */
+.vm-scene {
+    display: none;
+    transform: translate3d(calc((.5 - var(--vm-x, .5)) * 18px), calc((.5 - var(--vm-y, .5)) * 12px), 0);
+    width: var(--vm-width);
+    margin-inline: calc(var(--vm-width) * -.053);
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* The flat robot from the page footer, standing on the navigation bar */
+.vm-robot {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 116px;
+    height: 100px;
+    background: url("/images/page/footer-elements-alien.svg") center bottom / contain no-repeat;
+    filter: brightness(.75) contrast(2.5) saturate(1.25) opacity(.6);
+}
+
+.dark .vm-robot {
+    background-image: url("/images/page/footer-elements-alien-dark.svg");
+    filter: brightness(.95) contrast(1.1) saturate(1.5) invert(5%) opacity(.9);
+}
+
+/* Only the mascot links to the introduction. */
+.vm-mascot {
+    pointer-events: all;
+}
+
+/* Coloured layers are glass: the colour is laid at this opacity over a dark
+   backing, so the layer below never shows through and colours stay clean.
+   The clear Website layer is drawn in hero-stacks.html. */
+.vm-layer {
+    --glass: .85;
+    --back: #0b1236;
+}
+
+/* Feature colours: left face, right face, and the lit top edge */
+.vm-c-blue {
+    --l: #3558d8;
+    --r: #2540a8;
+    --t: #6f93ff;
+}
+
+.vm-c-green {
+    --l: #2f9a63;
+    --r: #227648;
+    --t: #63d897;
+}
+
+.vm-c-slate {
+    --l: #58689f;
+    --r: #43527e;
+    --t: #95a8e3;
+}
+
+.vm-c-amber {
+    --l: #c4904d;
+    --r: #9d7139;
+    --t: #eecb97;
+}
+
+.vm-c-cyan {
+    --l: #02a0b9;
+    --r: #097e91;
+    --t: #6bdaef;
+}
+
+.vm-c-pink {
+    --l: #ca779f;
+    --r: #a25c7e;
+    --t: #f5bad5;
+}
+
+.vm-c-plum {
+    --l: #8250d8;
+    --r: #6039a8;
+    --t: #b996ff;
+}
+
+/* Text inside the drawing. Sizes are in drawing units and shrink with it. */
+.vm-layer text {
+    fill: #fff;
+    font: 500 11.6px "Roboto", sans-serif;
+}
+
+.vm-icon {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vm-chip {
+    font: 500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .02em;
+}
+
+.vm-chip rect {
+    fill: #070b22e6;
+    stroke: #ffffff2e;
+}
+
+.vm-chip text {
+    fill: #d6def0;
+}
+
+.vm-chip .vm-padlock {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vm-total {
+    font-size: 12.6px;
+}
+
+.vm-total .vm-bar {
+    fill: #56628a;
+}
+
+/* Small drawings: larger domain names, and no summary */
+@media (max-height: 510px) {
+    .vm-chip > g {
+        transform: scale(1.154);
+    }
+    .vm-total {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .vm-logo-halo {
+        animation: vm-breathe 5s ease-in-out infinite;
+    }
+    .vm-eyes {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: vm-blink 8s ease-in-out infinite;
+    }
+    .vm-wave {
+        /* The mirrored arm starts at the viewer's left shoulder. */
+        transform-origin: -14px -25px;
+        animation: vm-wave 8s ease-in-out infinite;
+    }
+    .vm-release i {
+        animation: vm-pulse 2.6s ease-out infinite;
+    }
+    /* Text rises into place once as the page opens */
+    .vm-lead > * {
+        animation: vm-rise .7s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .vm-lead > :nth-child(2) {
+        animation-delay: .06s;
+    }
+    .vm-lead > :nth-child(3) {
+        animation-delay: .12s;
+    }
+    .vm-lead > :nth-child(4) {
+        animation-delay: .18s;
+    }
+    .vm-lead > :nth-child(5) {
+        animation-delay: .24s;
+    }
+    .vm-hero a svg {
+        transition: transform .18s;
+    }
+    .vm-primary:hover svg, .vm-release:hover svg {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes vm-blink {
+    0%, 19%, 21%, 62%, 64%, 100% { transform: scaleY(1); }
+    20%, 63% { transform: scaleY(.08); }
+}
+
+@keyframes vm-wave {
+    0%, 80%, 85%, 90%, 100% { transform: rotate(0deg); }
+    82.5%, 87.5% { transform: rotate(-15deg); }
+}
+
+@keyframes vm-breathe {
+    50% { opacity: .45; }
+}
+
+@keyframes vm-pulse {
+    from { box-shadow: 0 0 0 0 #4ade8099; }
+    70%, to { box-shadow: 0 0 0 7px #4ade8000; }
+}
+
+@keyframes vm-rise {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+/* "New" chip inside a button */
+.vm-actions em {
+    padding: .15em .55em;
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 99px;
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    font-size: .62em;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+/* Three figures: each number above its label, in three columns */
+.vm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    margin-top: clamp(24px, 5.2svh, 60px);
+    color: #a9b4cc;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* The rules between them fade out at both ends */
+.vm-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 14px;
+    border-left: 1px solid transparent;
+    border-image: linear-gradient(transparent, #ffffff26 30%, #ffffff26 70%, transparent) 1;
+}
+
+.vm-stats > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.vm-stats strong {
+    color: #fff;
+    font: 600 24px/1.1 "Roboto Condensed", "Roboto", sans-serif;
+    letter-spacing: -.02em;
+}
+
+.vm-stats small {
+    font-size: inherit;
+}
+
+/* One row, each number beside its label */
+@container vm-lead (min-width: 480px) {
+    .vm-stats {
+        display: flex;
+        font-size: clamp(13px, 2.4cqi, 15px);
+    }
+
+    .vm-stats > div {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 7px;
+        padding-inline: clamp(12px, 2.6cqi, 26px);
+    }
+
+    .vm-stats strong {
+        font-size: clamp(22px, 4.2cqi, 28px);
+    }
+}
+
+/* Phones: the robot has its own space under the text */
+@media (max-width: 617px) {
+    .vm-stage {
+        padding-bottom: 100px;
+    }
+}
+
+@container vm-lead (min-width: 556px) {
+    .vm-actions {
+        display: flex;
+    }
+}
+
+/* Stacked buttons: all labels start on the same vertical line */
+@media (max-width: 1023px) {
+    @container vm-lead (max-width: 555.98px) {
+        /* Makes up for the border the other two have */
+        .vm-actions .vm-primary {
+            padding-inline: calc(var(--vm-button-pad) + 1px);
+        }
+    }
+}
+
+/* From 1024px the drawing joins the text. It takes 43% of the window and
+   grows smoothly up to a 1512px window, where all sizes stop. */
+@media (min-width: 1024px) {
+    /* The glow sits behind the drawing and ends before the text column */
+    .page-index .vm-hero {
+        --vm-glow-size: 44% 70%;
+        --vm-glow-at: 76% 46%;
+    }
+
+    .vm-stage {
+        width: max(min(90%, 1152px), min(80%, 1280px));
+        /* The drawing's frame, or less if the window is too short for it. The
+           platform is 89.4% of the frame and fills its column exactly. */
+        --vm-width: min(43vw, 650px, (100svh / var(--page-scale) - 100px) * 1.09);
+        grid-template-columns: minmax(0, 1fr) calc(var(--vm-width) * .894);
+        column-gap: 45px;
+    }
+
+    .vm-lead {
+        padding-block: clamp(36px, 6vh / var(--page-scale), 88px);
+    }
+
+    .vm-hero h1 {
+        margin-top: clamp(18px, 2.8vh / var(--page-scale), 26px);
+        font-size: clamp(38px, min(27.6px + 2.07vw, 8.7svh / var(--page-scale)), 52px);
+    }
+
+    .vm-hero h1 span {
+        display: block;
+    }
+
+    .vm-lead p {
+        max-width: 27em;
+        margin-top: clamp(16px, 2.6vh / var(--page-scale), 26px);
+        font-size: clamp(17px, 1.8vw, 19px);
+        text-wrap: balance;
+    }
+
+    /* Always one row: 480px wide at first, 500px from a 1075px window up */
+    .vm-actions {
+        display: flex;
+        align-items: center;
+        gap: clamp(8px, 4vw - 33px, 10px);
+        margin-top: clamp(24px, 4.6vh / var(--page-scale), 44px);
+    }
+
+    .vm-hero .vm-robot {
+        display: none;
+    }
+
+    .vm-stats {
+        margin-top: clamp(24px, 4.6vh / var(--page-scale), 44px);
+        font-size: clamp(12px, .92vw, 13.8px);
+    }
+
+    .vm-stats > div {
+        padding-inline: clamp(11px, 1.1vw, 16px);
+    }
+
+    .vm-stats > div:first-child {
+        padding-left: 0;
+    }
+
+    .vm-stats strong {
+        font-size: clamp(20px, 1.65vw, 25px);
+    }
+
+    .vm-scene {
+        display: block;
+    }
+}
+
+/* Short phones have no room for the robot */
+@media (max-width: 617px) and (max-height: 720px), (max-height: 520px) {
+    .vm-stage {
+        padding-bottom: 0;
+    }
+
+    .vm-hero .vm-robot {
+        display: none;
+    }
+}
+
+@media (max-width: 617px) and (max-height: 600px), (max-height: 510px) {
+    .vm-stats {
+        display: none;
+    }
+}
+
+@media (max-height: 510px) {
+    .vm-lead p {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+}
+
+/* Very narrow phones: the badge keeps the version and drops its second part */
+@media (max-width: 360px) {
+    .vm-release span {
+        display: none;
+    }
+}
+
+/* Homepage content below the navigation. One gap separates everything from
+   the navigation bar down to the footer. */
+.page-index {
+    --vm-space: clamp(48px, 5.4vw, 64px);
+}
+
+/* All main buttons on the page are 40px tall and share this text size and side
+   padding. Both are a touch smaller in the narrowest windows that have the hero
+   drawing, where the three hero buttons only just fit on one row. */
+.page-index {
+    --vm-button-font: 14.5px;
+    --vm-button-pad: 14px;
+}
+
+@media (min-width: 1024px) {
+    .page-index {
+        --vm-button-font: clamp(14px, 1vw + 3.76px, 14.5px);
+        --vm-button-pad: clamp(13px, 2vw - 7.5px, 14px);
+    }
+}
+
+/* The robot above the footer is 120px tall and needs its own room */
+.page-index body > .main {
+    padding-bottom: calc(120px + var(--vm-space));
+}
+
+/* The homepage has no tags or share links, only the space kept for them */
+.page-index .post-footer {
+    display: none;
+}
+
+.page-index .post-content {
+    --vm-accent: #0b46c9;
+    --vm-copy: #4c5563;
+    --vm-rule: #d7dbe0;
+    --vm-surface: #fff;
+    --vm-line: #e2e5e9;
+    --vm-ink: #171d28;
+    /* The page body already adds its own padding above the content */
+    margin-block: calc(var(--vm-space) - var(--gap)) 0;
+    color: var(--vm-copy);
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.page-index .dark .post-content {
+    --vm-accent: #8ab4ff;
+    --vm-copy: #b8c0cb;
+    --vm-rule: #373c43;
+    --vm-surface: #232529;
+    --vm-line: #393d43;
+    --vm-ink: #f3f5f8;
+}
+
+.page-index .post-content h2 {
+    margin: 0 0 16px;
+    color: var(--primary-strong);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+}
+
+.page-index .post-content h3 {
+    margin: 0 0 8px;
+    color: var(--vm-ink);
+    font: 500 1.12rem/1.35 "Roboto", sans-serif;
+    letter-spacing: -.015em;
+}
+
+.page-index .post-content :is(section, .vm-quote, .vm-shots) {
+    margin-block: var(--vm-space) 0;
+}
+
+/* Badge above the screenshots */
+.vm-shots {
+    display: flex;
+    justify-content: center;
+}
+
+.vm-shots .vm-badge {
+    margin-bottom: 0;
+}
+
+/* The screenshots sit in a frame. It is a border, because the gallery sizes
+   each picture to the space inside the borders. That space has the pictures'
+   own shape, so they fill it exactly. The frame has the colour of the narrow
+   border captured with every screenshot, so the two look like one. */
+.page-index .post-content .chocolat-drop {
+    --vm-frame: 3px;
+    --vm-frame-color: #b8b8b8;
+    --vm-shot-radius: 15px;
+    box-sizing: content-box;
+    aspect-ratio: 2770 / 1424;
+    margin: 24px 0 var(--vm-space);
+    border: var(--vm-frame) solid var(--vm-frame-color);
+    border-radius: calc(var(--vm-shot-radius) + var(--vm-frame));
+    background: var(--vm-frame-color);
+    box-shadow: 0 30px 60px -28px #11182766;
+}
+
+.page-index .dark .post-content .chocolat-drop {
+    --vm-frame-color: #0a0a0a;
+    box-shadow: none;
+}
+
+/* The full-size view shows the pictures without a frame */
+html:not(.chocolat-fullscreen).page-index .chocolat-drop .chocolat-layout .chocolat-image-wrapper .chocolat-img {
+    margin: 0 !important;
+    border-radius: var(--vm-shot-radius);
+}
+
+/* Dark screenshots have a faint line along their edge. This covers it, so the
+   frame blends into the picture. */
+html:not(.chocolat-fullscreen).page-index .dark .chocolat-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--vm-shot-radius);
+    box-shadow: inset 0 0 0 1px var(--vm-frame-color);
+    pointer-events: none;
+}
+
+/* No tint behind the corners */
+html:not(.chocolat-fullscreen).page-index .chocolat-drop :is(.chocolat-wrapper, .chocolat-overlay) {
+    background-color: transparent !important;
+}
+
+/* The button used to make up for the space above the picture */
+.page-index .chocolat-drop .chocolat-wrapper .screen-full-container {
+    bottom: calc(1rem - .411em);
+}
+
+@media (max-width: 660px) {
+    .page-index .post-content .chocolat-drop {
+        --vm-shot-radius: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-index .chocolat-drop .chocolat-wrapper .screen-full-container {
+        bottom: calc(1rem - .911em);
+    }
+}
+
+.page-index .post-content :is(.vm-story, section, .vm-quote) p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* Section badge: the same pill as the release badge in the hero */
+.vm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 5px 11px;
+    border: 1px solid var(--vm-rule);
+    border-radius: 99px;
+    color: var(--vm-copy);
+    font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.vm-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--vm-accent);
+}
+
+/* Scenario: the text on top, then one wide card that turns a domain name
+   into its features, and a line of facts under it */
+.vm-story-head {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.page-index .post-content .vm-story-head h2 {
+    margin-bottom: 12px;
+}
+
+.page-index .post-content .vm-story-head p {
+    font-size: 18px;
+    text-wrap: balance;
+}
+
+.page-index .post-content .vm-story .vm-facts {
+    margin-top: 16px;
+    font-size: 16px;
+    text-align: center;
+    text-wrap: balance;
+}
+
+/* The card has the colour of the navigation bar in both modes */
+.page-index .post-content .vm-flow {
+    --vm-wire: #a9c0ff;
+    container: vm-flow / inline-size;
+    margin: 28px 0 0;
+    border-radius: 18px;
+    background: var(--header);
+    color: #fff;
+}
+
+.page-index .dark .post-content .vm-flow {
+    --vm-wire: #7f97d8;
+    box-shadow: inset 0 0 0 1px #ffffff14;
+}
+
+/* On phones the field sits above a list, and one short line joins them */
+.vm-flow-body {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+
+.vm-flow-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.vm-flow-title em {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #ffffff1f;
+    color: #dbe3f7;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: .02em;
+}
+
+.vm-flow-field {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    box-sizing: border-box;
+    height: 66px;
+    padding-inline: 14px;
+    border: 1px solid var(--vm-wire);
+    border-radius: 10px;
+    background: #0000004d;
+    box-shadow: 0 0 0 4px #ffffff14;
+    font: 500 16px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.vm-flow-field span {
+    color: #dbe3f7;
+    font: 400 12px/1.3 "Roboto", sans-serif;
+}
+
+.vm-flow-field::after {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    top: calc(100% + 5px);
+    left: 21px;
+    height: 18px;
+    border: 0 solid var(--vm-wire);
+    border-left-width: 1.5px;
+}
+
+.vm-flow-list {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.vm-flow-list > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding-inline: 12px;
+    border-radius: 9px;
+    background: var(--l);
+    background: color-mix(in srgb, var(--l) 85%, #0b1236);
+    box-shadow: inset 0 1.5px 0 var(--t);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* The website is glass in the hero; here it is solid, in the same tint */
+.vm-c-steel {
+    --l: #6b8abb;
+    --t: #c3d6f2;
+}
+
+.vm-flow-list .vm-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.vm-flow-list span {
+    margin-left: auto;
+    font: 400 11.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Tablets: the features share a row under the field. A short line leaves the
+   field, runs along the row and branches down to each feature. */
+@container vm-flow (min-width: 700px) {
+    .vm-flow-body {
+        padding: 24px;
+    }
+
+    /* A slim bar here, with the label beside the name */
+    .vm-flow-field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+    }
+
+    .vm-flow-field::after {
+        top: calc(100% + 1px);
+        left: calc(50% - .75px);
+        height: 14px;
+    }
+
+    .vm-flow-list {
+        --vm-gap: 8px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--vm-gap);
+        margin-top: 14px;
+    }
+
+    /* The line along the row. Its rounded ends are the outer two branches;
+       half a feature is a tenth of the row without its four gaps. */
+    .vm-flow-list::before {
+        content: "";
+        position: absolute;
+        box-sizing: border-box;
+        inset: -14px calc((100% - 4 * var(--vm-gap)) / 10 - .75px) 100%;
+        height: 14px;
+        border: 1.5px solid var(--vm-wire);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .vm-flow-list > div::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: calc(50% - .75px);
+        height: 13px;
+        border-left: 1.5px solid var(--vm-wire);
+    }
+
+    .vm-flow-list > div:is(:first-child, :last-child)::before {
+        display: none;
+    }
+
+    .vm-flow-list > div {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        place-content: center stretch;
+        gap: 5px 6px;
+        height: 66px;
+        padding-inline: 9px;
+        font-size: 13px;
+    }
+
+    .vm-flow-list .vm-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .vm-flow-list span {
+        grid-column: 1 / -1;
+        margin: 0;
+        font: 400 12px/1.3 "Roboto", sans-serif;
+    }
+}
+
+/* From here the features have room for full-size text */
+@container vm-flow (min-width: 840px) {
+    .vm-flow-list > div {
+        gap: 5px 8px;
+        padding-inline: 12px;
+        font-size: 14px;
+    }
+
+    .vm-flow-list .vm-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .vm-flow-list span {
+        font: 400 11.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+}
+
+/* Wide cards: the field is on the left, level with the features. The line
+   leaves its side, rises, and runs along the row. */
+@container vm-flow (min-width: 1124px) {
+    .vm-flow-body {
+        grid-template: 38px 66px / 232px minmax(0, 1fr);
+        gap: 0 48px;
+        padding: 20px 24px 24px;
+    }
+
+    .vm-flow-title {
+        align-self: start;
+        height: 24px;
+    }
+
+    .vm-flow-field {
+        grid-area: 2 / 1;
+        display: grid;
+        gap: 3px;
+        height: auto;
+    }
+
+    .vm-flow-field::after {
+        inset: -1px auto auto calc(100% + 1px);
+        width: 24px;
+        height: 34px;
+        border-width: 0 1.5px 1.5px 0;
+        border-radius: 0 0 8px;
+    }
+
+    .vm-flow-list {
+        --vm-gap: 10px;
+        grid-area: 2 / 2;
+        margin: 0;
+    }
+
+    .vm-flow-list::before {
+        left: -25.5px;
+    }
+
+    .vm-flow-list > div:first-child::before {
+        display: block;
+    }
+}
+
+/* Three more things Virtualmin does, in one row under the card */
+.page-index .post-content .vm-extras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px clamp(16px, 2.6vw, 36px);
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--vm-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.page-index .post-content .vm-extras li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+}
+
+.vm-extras .vm-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    stroke: var(--vm-accent);
+}
+
+.vm-extras em {
+    flex: none;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--vm-accent) 14%, transparent);
+    color: var(--vm-accent);
+    font-size: 11px;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+    .page-index .post-content .vm-extras {
+        gap: 10px 14px;
+        justify-content: space-between;
+        font-size: 13px;
+    }
+
+    .page-index .post-content .vm-extras li {
+        gap: 6px;
+    }
+}
+
+/* Too narrow for one row: the three stack, centred as a block */
+@media (max-width: 859px) {
+    .page-index .post-content .vm-extras {
+        flex-direction: column;
+        width: fit-content;
+        margin-inline: auto;
+        font-size: 15px;
+    }
+
+    .page-index .post-content .vm-extras li {
+        gap: 9px;
+    }
+}
+
+/* Section header: badge, heading and summary on the left, a link on the right */
+.vm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.vm-head > div {
+    max-width: 62ch;
+}
+
+.page-index .vm-head h2 {
+    margin-bottom: 12px;
+}
+
+/* Calls to action are outlined pills in the accent colour */
+.page-index .post-content a.vm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding-inline: var(--vm-button-pad);
+    border: 1px solid var(--vm-accent);
+    border-color: color-mix(in srgb, var(--vm-accent) 45%, transparent);
+    border-radius: 99px;
+    box-shadow: none;
+    color: var(--vm-accent);
+    font-size: var(--vm-button-font);
+    font-weight: 500;
+    transition: background-color .18s, border-color .18s;
+}
+
+.page-index .post-content a.vm-pill:is(:hover, :focus-visible) {
+    border-color: var(--vm-accent);
+    background-color: color-mix(in srgb, var(--vm-accent) 10%, transparent);
+}
+
+.vm-arrow {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Panel of cells separated by hairlines */
+.vm-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--vm-columns, 3), minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 28px;
+    overflow: hidden;
+    border: 1px solid var(--vm-line);
+    border-radius: 18px;
+    background: var(--vm-line);
+    box-shadow: 0 1px 2px #1118270f, 0 26px 50px -30px #11182738;
+}
+
+.dark .vm-grid {
+    box-shadow: inset 0 1px 0 #ffffff0d, 0 30px 60px -32px #000;
+}
+
+/* The icon shares a row with the title */
+.vm-grid > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: start;
+    gap: 8px 12px;
+    padding: 24px;
+    background: var(--vm-surface);
+}
+
+.page-index .post-content .vm-grid h3 {
+    margin: 0;
+}
+
+.page-index .post-content .vm-grid p {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Compact feature cards */
+.vm-features {
+    --vm-columns: 4;
+}
+
+@media (min-width: 961px) {
+    .page-index .post-content .vm-features .vm-grid p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* Icons sit in tinted tiles */
+.vm-tile {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--vm-line);
+    border-color: color-mix(in srgb, var(--vm-accent) 24%, transparent);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--vm-accent) 9%, transparent);
+    color: var(--vm-accent);
+    font-size: 16px;
+}
+
+.vm-tile .vm-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+
+/* Quotation between the two sections, and the short Cloudmin note */
+.vm-quote,
+.vm-cloudmin {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(16px, 2vw, 28px);
+    margin-inline: 0;
+    padding: 28px 24px;
+    border: 1px solid var(--vm-line);
+    border-radius: 18px;
+    background: var(--vm-surface);
+}
+
+.vm-cloudmin {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.vm-cloudmin .vm-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 32px;
+}
+
+/* The logo sits a little high in the icon font, and the letters sit a little
+   high in their lines. These offsets put both on the middle of the tile. */
+.vm-cloudmin .vm-tile::before {
+    position: relative;
+    top: .08em;
+    left: 1px;
+}
+
+@media (min-width: 661px) {
+    .vm-cloudmin > div {
+        position: relative;
+        top: 2px;
+    }
+}
+
+/* Cloudmin's own orange marks its icon and button */
+.vm-cloudmin {
+    --vm-accent: #c95014;
+}
+
+.dark .vm-cloudmin {
+    --vm-accent: #ff994f;
+}
+
+.page-index .post-content .vm-cloudmin h2 {
+    margin-bottom: 6px;
+    font-size: clamp(1.5rem, 2vw, 1.75rem);
+}
+
+.vm-quote {
+    column-gap: 20px;
+}
+
+.vm-quote i {
+    color: var(--vm-accent);
+    font-size: 24px;
+}
+
+.page-index .post-content .vm-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--vm-ink);
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+/* Closing block around the Pro button: a soft plate that follows the theme,
+   with a faint glow on the right and the hero's grid */
+.vm-pro {
+    --vm-pro-from: #eceff5;
+    --vm-pro-to: #e4e8f0;
+    --vm-pro-line: #d5dae4;
+    --vm-pro-glow: 11, 70, 201;
+    --vm-pro-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 0 96 48M0 48 96 0' stroke='%235f7599' stroke-opacity='.28' stroke-width='.8'/%3E%3Ccircle cx='48' cy='24' r='1.2' fill='%235f7599' opacity='.5'/%3E%3C/svg%3E");
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    padding: 28px 24px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 52% 95% at 78% 50%, rgba(var(--vm-pro-glow), .1) 0%, rgba(var(--vm-pro-glow), .055) 38%, rgba(var(--vm-pro-glow), .02) 70%, rgba(var(--vm-pro-glow), 0) 100%),
+        linear-gradient(var(--vm-pro-from), var(--vm-pro-to));
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px var(--vm-pro-line);
+}
+
+.dark .vm-pro {
+    --vm-pro-from: #2b2f37;
+    --vm-pro-to: #24272d;
+    --vm-pro-line: #3d424b;
+    --vm-pro-glow: 138, 180, 255;
+    --vm-pro-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 0 96 48M0 48 96 0' stroke='%23a4b6d1' stroke-opacity='.17' stroke-width='.8'/%3E%3Ccircle cx='48' cy='24' r='1.2' fill='%2372839c' opacity='.54'/%3E%3C/svg%3E");
+}
+
+/* The isometric grid from the hero drawing, fading out towards the text */
+.vm-pro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--vm-pro-grid);
+    -webkit-mask-image: radial-gradient(ellipse 75% 130% at 82% 50%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 130% at 82% 50%, #000 20%, transparent 100%);
+    pointer-events: none;
+}
+
+.vm-pro > * {
+    position: relative;
+}
+
+.page-index .post-content .vm-pro h2 {
+    max-width: 22ch;
+    margin: 0;
+    color: var(--vm-ink);
+    font-size: clamp(1.6rem, 2.15vw, 1.875rem);
+    text-wrap: balance;
+}
+
+/* The same pill as the main button in the hero */
+.page-index .post-content .vm-pro a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding-inline: var(--vm-button-pad);
+    border-radius: 99px;
+    background: #e5122e;
+    box-shadow: 0 10px 28px -10px rgba(229, 18, 46, 0.55);
+    color: #fff;
+    font-size: var(--vm-button-font);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color .18s;
+}
+
+.page-index .post-content .vm-pro a:hover {
+    background: #f31f3b;
+}
+
+@media (max-width: 1200px) {
+    .vm-features {
+        --vm-columns: 3;
+    }
+}
+
+@media (max-width: 960px) {
+    .vm-pro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* The button keeps its own width under the heading */
+    .vm-pro {
+        justify-items: start;
+    }
+
+    .vm-features,
+    .vm-why {
+        --vm-columns: 2;
+    }
+
+    .page-index .post-content .vm-grid p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 660px) {
+    /* The shared layout sets a 375px minimum page width. */
+    .vm-story,
+    .vm-head,
+    .vm-grid,
+    .vm-quote,
+    .vm-cloudmin,
+    .vm-pro {
+        max-width: calc(100vw - 2 * var(--gap));
+    }
+
+    .vm-features,
+    .vm-why {
+        --vm-columns: 1;
+    }
+
+    .vm-quote,
+    .vm-cloudmin {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+    }
+}
