@@ -1,0 +1,19 @@
+{{- /* The terminal of the glass drawing in the hero and of the example card. The
+       context has the name of the "host", the "commands" the terminal knows
+       (explained in assets/data/control_panel.yaml) and the ones it has run at the
+       "start". Text with several spaces in a row is in a pre element, because the
+       build removes them elsewhere. */ -}}
+{{- $prompt := printf `<span class="wb-prompt" aria-hidden="true"><b>root@%s</b>:<i>~</i>#&nbsp;</span>` .host | safeHTML }}
+{{- $commands := .commands }}
+<div class="wb-screen">
+    <div role="log">
+        {{- range .start }}
+        <div>{{ $prompt }}{{ . }}{{ with (index (where $commands "command" .) 0).output }}<pre>{{ . | safeHTML }}</pre>{{ end }}</div>
+        {{- end }}
+    </div>
+    <label class="wb-line-in">{{ $prompt }}<span aria-hidden="true"></span><span class="wb-cursor" aria-hidden="true">&nbsp;</span><span aria-hidden="true"></span>
+        <input type="text" aria-label="Command" maxlength="200" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+</div>
+{{- range .commands }}
+<template data-command="{{ .command }}">{{ with .output }}<pre>{{ . | safeHTML }}</pre>{{ end }}</template>
+{{- end }}

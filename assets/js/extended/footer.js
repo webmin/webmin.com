@@ -464,6 +464,10 @@
         const forms = document.querySelectorAll("form");
         forms.forEach(function (form) {
             form.addEventListener("submit", function () {
+                // A dialog form stays on the page, so there is nothing to load
+                if (form.method === "dialog") {
+                    return;
+                }
                 __.themeProgress.end();
                 __.themeProgress.start();
             });

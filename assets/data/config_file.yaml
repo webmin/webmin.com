@@ -1,0 +1,121 @@
+# The section "Click it, edit it or type it" on the homepage: the text on the left,
+# and the example card with three tabs on the right.
+
+badge: Webmin in action
+heading:
+  - Click it, edit it
+  - or type it
+text: >-
+  Use a form, open the file yourself or work in the terminal. Webmin edits the
+  standard configuration files your server already uses, and leaves your lines and
+  comments as you wrote them.
+button:
+  label: Browse all modules
+  url: /docs/#modules
+systems: >-
+  Runs on RHEL, AlmaLinux, Rocky Linux, Debian, Ubuntu, FreeBSD and
+  [many other systems](/about/#supported-systems).
+
+module: SSH Server
+tabs:
+  - id: settings
+    label: Settings
+    icon: sliders
+  - id: files
+    label: File Manager
+    icon: folder
+  - id: terminal
+    label: Terminal
+    icon: terminal
+
+# The file as it is before any change, with room for 31 characters in a line. All
+# three tabs use it.
+file: |-
+  # Admins use their own accounts
+  PermitRootLogin no
+
+  # Slow down password guessing
+  MaxAuthTries 6
+  PasswordAuthentication no
+  X11Forwarding no
+
+# Each setting changes the last word of one line of the file. "options" makes a
+# list, "off" and "on" make a switch. "start" is the value when the page opens.
+settings:
+  - label: Login attempts per connection
+    line: 5
+    options: ["1", "2", "3", "4", "5", "6", "8", "10"]
+    start: "3"
+  - label: Root login
+    line: 2
+    "off": "no"
+    "on": "yes"
+    start: "no"
+
+# The File Manager. The file from above is the one marked with "cursor": the line
+# with the text cursor in the editor. A file with a "size" is only listed, and an
+# entry without one is a folder. The dialogs use the archive formats and keys from
+# control_panel.yaml.
+files:
+  path: /etc/ssh
+  selected: sshd_config
+  actions:
+    - dialog: edit
+      label: Edit
+      icon: pencil
+    - dialog: permissions
+      label: Permissions
+      icon: lock
+    - dialog: compress
+      label: Compress
+      icon: archive
+  list:
+    - name: ssh_config.d
+      mode: "0755"
+    - name: sshd_config.d
+      mode: "0755"
+    - name: moduli
+      size: 577 KB
+      mode: "0644"
+    - name: ssh_config
+      size: 1.6 KB
+      mode: "0644"
+    - name: ssh_host_ed25519_key
+      size: 411 B
+      mode: "0600"
+    - name: sshd_config
+      mode: "0644"
+      cursor: 5
+
+# The terminal. It has run the commands in "start" already. "shared" are commands
+# from control_panel.yaml, where the output is explained too; "" is the answer to
+# everything else. [5] is the value of the setting on line 5.
+terminal:
+  host: your-server
+  hint: Type a command or pick one below
+  start:
+    - grep MaxAuthTries /etc/ssh/sshd_config
+    - sshd -t
+    - systemctl reload sshd
+    - systemctl is-active sshd
+  buttons:
+    - df -h
+    - uptime
+    - free -h
+  commands:
+    - command: grep MaxAuthTries /etc/ssh/sshd_config
+      output: MaxAuthTries [5]
+    - command: sshd -t
+    - command: systemctl reload sshd
+    - command: systemctl is-active sshd
+      output: <b>active</b>
+    - command: help
+      output: |-
+        Commands in this preview:
+          grep MaxAuthTries /etc/ssh/sshd_config
+          sshd -t
+          systemctl reload sshd
+          systemctl is-active sshd
+          df -h, uptime, free -h
+          ls, whoami, clear, help
+  shared: ["df -h", uptime, "free -h", ls, whoami, ""]

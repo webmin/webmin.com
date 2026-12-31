@@ -1,0 +1,239 @@
+# What the drawing on the homepage shows. The front sheet is what you click in
+# Webmin, the back sheet is what happens on the server. Lines on the back sheet
+# have room for 34 characters.
+
+# The commands the terminal knows, besides "clear". "button" puts a command on
+# the front sheet. In the output, <b> is green, <mark> yellow, <em> blue and <i>
+# grey.
+terminal:
+  tone: "#2cc46f"
+  commands:
+    - command: df -h
+      button: true
+      output: |-
+        <i>Filesystem  Size  Used Use% Mounted</i>
+        <em>/dev/sda2</em>    80G   31G  <b>41%</b> /
+        <em>/dev/sdb1</em>   1.8T  1.1T  <mark>64%</mark> /home
+        <em>tmpfs</em>       3.9G  1.2M   <b>1%</b> /run
+    - command: uptime
+      button: true
+      output: |2-
+         <span data-now>09:41:26</span> up 30 years,  2 users,
+         load average: <span data-load>0.08</span>, 0.05, 0.01
+    - command: free -h
+      output: |2-
+                total   used   free
+        Mem:    7.8G   2.1G   4.6G
+        Swap:   2.0G     0B   2.0G
+    - command: systemctl status nginx
+      button: true
+      output: |-
+        <b>●</b> nginx.service - nginx web server
+           Loaded: loaded (enabled)
+           Active: <b>active (running)</b>
+         Main PID: 812 (nginx)
+           Memory: 14.2M
+    - command: help
+      output: |-
+        Commands in this preview:
+          df -h
+          uptime
+          free -h
+          systemctl status nginx
+          ls, whoami, clear, help
+    - command: ls
+      output: "backup.sh  orders.sh"
+    - command: whoami
+      output: root
+    # The answer to everything else
+    - command: ""
+      output: This is a preview. Install Webmin to use the real terminal.
+
+# Files in the File Manager. An entry without "text" is a folder. "cursor" is the
+# line with the text cursor. A file is as large as its text, so keep that below
+# 1 KB. "actions" are the buttons on the front sheet and the dialogs they open.
+files:
+  tone: "#e8a94f"
+  path: /etc/nginx/conf.d
+  selected: shop.conf
+  actions:
+    - dialog: edit
+      label: Edit
+      icon: pencil
+    - dialog: permissions
+      label: Change permissions
+      icon: lock
+    - dialog: compress
+      label: Compress
+      icon: archive
+  list:
+    - name: snippets
+      mode: "0755"
+    - name: ssl
+      mode: "0700"
+    - name: blog.conf
+      mode: "0644"
+      cursor: 7
+      text: |-
+        server {
+          listen 80;
+          server_name blog.domain.tld;
+          root /var/www/blog;
+
+          # The old news page has moved
+          location /news { return 301 /; }
+        }
+    - name: default.conf
+      mode: "0644"
+      cursor: 5
+      text: |-
+        # Unknown names get no answer
+        server {
+          listen 80 default_server;
+          server_name _;
+          return 444;
+        }
+    - name: shop.conf
+      mode: "0644"
+      cursor: 8
+      text: |-
+        server {
+          listen 443 ssl;
+          server_name shop.domain.tld;
+          root /var/www/shop;
+          include conf.d/snippets/ssl.conf;
+
+          # Photos from the warehouse
+          client_max_body_size 64m;
+        }
+  # The size of an archive is a fixed part in bytes, plus a share of the file.
+  # Measured with the real programs; the encrypted one is for a 3072-bit key.
+  formats:
+    - name: .tar
+      extension: .tar
+      plain: [10240, 0]
+      encrypted: [582, 0.7]
+    - name: .tar.xz
+      extension: .tar.xz
+      plain: [180, 0.82]
+      encrypted: [665, 0.79]
+    - name: .tar.gz
+      extension: .tar.gz
+      selected: true
+      plain: [116, 0.78]
+      encrypted: [589, 0.75]
+    - name: .zstd
+      extension: .zst
+      plain: [94, 0.74]
+      encrypted: [582, 0.7]
+    - name: .zip
+      extension: .zip
+      plain: [202, 0.58]
+      encrypted: [230, 0.58]
+  keys:
+    - admin@domain.tld
+
+# Modules with settings: one real configuration file each, with three controls.
+# "knob" is a list to choose from, "one" and "two" are switches. In the lines,
+# [knob], [one] and [two] mark the values they change. The controls appear in
+# the order of their values.
+settings:
+  - id: sshd
+    pill: SSH
+    name: SSH Server
+    tone: "#a78bfa"
+    path: /etc/ssh/sshd_config
+    lines:
+      - "# Admins use their own accounts"
+      - "PermitRootLogin [one]"
+      - "MaxAuthTries [knob]"
+      - "PasswordAuthentication [two]"
+      - "X11Forwarding no"
+    knob:
+      label: Login attempts
+      start: 2
+      values: ["1", "2", "3", "4", "5", "6", "8", "10"]
+      names: ["1 try", "2 tries", "3 tries", "4 tries", "5 tries", "6 tries", "8 tries", "10 tries"]
+    one:
+      label: Root login
+      start: false
+      values: ["no", "yes"]
+    two:
+      label: Passwords
+      start: false
+      values: ["no", "yes"]
+
+  - id: cron
+    pill: Cron
+    name: Scheduled Cron Jobs
+    tone: "#ffcf4a"
+    path: /var/spool/cron/crontabs/root
+    lines:
+      - "MAILTO=admin@domain.tld"
+      - "# Backups go to the office NAS"
+      - "[two]0 [knob] * * [one] /root/backup.sh"
+      - "# New orders for the web shop"
+      - "*/15 * * * * /root/orders.sh"
+    knob:
+      label: Backup time
+      start: 3
+      values: ["0", "1", "2", "3", "4", "5", "6", "12", "18", "20", "22", "23"]
+      names: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "12 PM", "6 PM", "8 PM", "10 PM", "11 PM"]
+    one:
+      label: Weekdays only
+      start: true
+      values: ["*", "1-5"]
+    two:
+      label: Active
+      start: true
+      values: ["#", ""]
+
+  - id: nftables
+    pill: Firewall
+    name: Linux Firewall
+    tone: "#ff7f6b"
+    path: /etc/nftables.conf
+    lines:
+      - "type filter hook input priority 0;"
+      - "policy [one];"
+      - "ct state established accept"
+      - "tcp dport [knob] accept"
+      - "tcp dport { 80, 443 } [two]"
+    knob:
+      label: SSH port
+      start: 0
+      values: ["22", "2022", "2222"]
+      names: ["22", "2022", "2222"]
+    one:
+      label: Block the rest
+      start: true
+      values: ["accept", "drop"]
+    two:
+      label: Web traffic
+      start: true
+      values: ["drop", "accept"]
+
+  - id: apache
+    pill: Apache
+    name: Apache Webserver
+    tone: "#4cc9f0"
+    path: /etc/apache2/apache2.conf
+    lines:
+      - "Timeout 300"
+      - "KeepAlive [one]"
+      - "MaxKeepAliveRequests 100"
+      - "KeepAliveTimeout [knob]"
+      - "HostnameLookups [two]"
+    knob:
+      label: Idle time
+      start: 2
+      values: ["2", "3", "5", "10", "15"]
+      names: ["2 sec", "3 sec", "5 sec", "10 sec", "15 sec"]
+    one:
+      label: Keep connections
+      start: true
+      values: ["Off", "On"]
+    two:
+      label: Log host names
+      start: false
+      values: ["Off", "On"]

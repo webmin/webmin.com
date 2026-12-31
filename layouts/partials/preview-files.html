@@ -1,0 +1,132 @@
+{{- /* The File Manager of the glass drawing in the hero and of the example card: the
+       list of files, and the dialogs that open on top of it. The context has the
+       "list" of files, the "selected" one, the archive "formats" and "keys" (all
+       explained in assets/data/control_panel.yaml), and an "id" for the page. A
+       file with "text" can be opened, one with only a "size" is just listed, and
+       the rest are folders. The forms use the dialog method, so they can never
+       send anything. */ -}}
+{{- $files := where .list "text" "ne" nil }}
+<table class="wb-list">
+    <thead>
+        <tr><th scope="col">Name</th><th scope="col">Size</th><th scope="col">Mode</th></tr>
+    </thead>
+    <tbody>
+        {{- range .list }}
+        {{- if .text }}
+        {{- $size := add (len .text) 1 }}
+        <tr data-file="{{ .name }}" data-size="{{ $size }}">
+            <td><button type="button" aria-pressed="{{ eq .name $.selected }}"><svg class="vm-icon" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-file"/></svg><span>{{ .name }}</span></button></td>
+            <td>{{ $size }} B</td>
+            <td data-mode>{{ .mode }}</td>
+        </tr>
+        {{- else }}
+        <tr>
+            <td><div><svg class="vm-icon{{ if not .size }} wb-folder{{ end }}" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-{{ cond (isset . "size") "file" "folder" }}"/></svg><span>{{ .name }}</span></div></td>
+            <td>{{ .size }}</td>
+            <td>{{ .mode }}</td>
+        </tr>
+        {{- end }}
+        {{- end }}
+        <tr class="wb-archive" hidden>
+            <td><div><svg class="vm-icon" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-archive"/></svg><span></span></div></td>
+            <td data-bytes></td>
+            <td>0644</td>
+        </tr>
+    </tbody>
+</table>
+
+<dialog class="wb-editor" data-dialog="edit" aria-label="Editor">
+    {{- /* Colours for directives, comments, and names with a dot or a slash */ -}}
+    {{- range $files }}
+    {{- $cursor := .cursor }}
+    <ol class="wb-code" data-text="{{ .name }}">
+        {{- range $i, $line := split .text "\n" }}
+        {{- $line = htmlEscape $line }}
+        {{- if hasPrefix (strings.TrimSpace $line) "#" }}
+            {{- $line = printf "<i>%s</i>" $line }}
+        {{- else }}
+            {{- $line = replaceRE `( |=)([\w-]*[./][^\s;]*)` "$1<em>$2</em>" $line }}
+            {{- $line = replaceRE `^(\s*)(\w+)` "$1<b>$2</b>" $line }}
+        {{- end }}
+        <li><pre>{{ $line | safeHTML }}{{ if eq (add $i 1) $cursor }}<span class="wb-cursor">&nbsp;</span>{{ end }}</pre></li>
+        {{- end }}
+    </ol>
+    {{- end }}
+    <div class="wb-bar">
+        <button type="button" class="wb-go" data-leave>Save and close</button>
+        <button type="button" data-leave>Close</button>
+    </div>
+</dialog>
+
+<dialog class="wb-dialog" data-dialog="permissions" aria-labelledby="{{ .id }}-permissions">
+    <form method="dialog" autocomplete="off">
+        <div class="wb-head">
+            <span id="{{ .id }}-permissions">Change permissions</span>
+            <button type="button" data-leave aria-label="Close">×</button>
+        </div>
+        <div class="wb-fields">
+            <input type="text" name="octal" class="wb-octal" aria-label="Octal value" inputmode="numeric" maxlength="4" spellcheck="false">
+            <input type="text" name="symbolic" class="wb-grow" aria-label="Symbolic value" readonly>
+        </div>
+        <table>
+            <thead>
+                <tr><td></td><th scope="col">Owner</th><th scope="col">Group</th><th scope="col">Others</th></tr>
+            </thead>
+            <tbody>
+                {{- range slice (slice "Read" 256 32 4) (slice "Write" 128 16 2) (slice "Execute" 64 8 1) }}
+                {{- $right := index . 0 }}
+                <tr>
+                    <th scope="row">{{ $right }}</th>
+                    {{- range $i, $bit := after 1 . }}
+                    <td><label><span class="sr-only">{{ index (slice "Owner" "Group" "Others") $i }}: {{ $right }}</span><input type="checkbox" value="{{ $bit }}"></label></td>
+                    {{- end }}
+                </tr>
+                {{- end }}
+            </tbody>
+        </table>
+        <div class="wb-fields">
+            <button type="submit" class="wb-go">Change</button>
+            <button type="button" data-leave>Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="wb-dialog" data-dialog="compress" aria-labelledby="{{ .id }}-compress">
+    <form method="dialog" autocomplete="off">
+        <div class="wb-head">
+            <span id="{{ .id }}-compress">Create new archive</span>
+            <button type="button" data-leave aria-label="Close">×</button>
+        </div>
+        <label class="wb-label" for="{{ .id }}-archive">Archive name</label>
+        <div class="wb-fields">
+            <input type="text" name="archive" id="{{ .id }}-archive" class="wb-grow" maxlength="24" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <select name="format" aria-label="Format">
+                {{- range .formats }}
+                <option value="{{ .extension }}" data-plain="{{ delimit .plain " " }}" data-encrypted="{{ delimit .encrypted " " }}"{{ if .selected }} selected{{ end }}>{{ .name }}</option>
+                {{- end }}
+            </select>
+        </div>
+        <div class="wb-fields wb-checks">
+            {{- /* Not for the only file: nothing could be selected after that */ -}}
+            {{- if gt (len $files) 1 }}
+            <label><input type="checkbox" name="move"> Move to archive</label>
+            {{- end }}
+            <label><input type="checkbox" name="encrypt"> Encrypt</label>
+        </div>
+        {{- /* A drawn password: browsers would offer to save a real one */ -}}
+        <div class="wb-fields" data-key="password" hidden>
+            <span class="wb-password wb-grow" role="img" aria-label="Password, shown as dots">••••••••••</span>
+        </div>
+        <div class="wb-fields" data-key="list" hidden>
+            <select class="wb-grow" name="key" aria-label="Encryption key">
+                {{- range .keys }}
+                <option>{{ . }}</option>
+                {{- end }}
+            </select>
+        </div>
+        <div class="wb-fields">
+            <button type="submit" class="wb-go">Compress</button>
+            <button type="button" data-leave>Cancel</button>
+        </div>
+    </form>
+</dialog>

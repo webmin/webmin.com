@@ -1,0 +1,139 @@
+{{- /* The example card: three ways to work on one configuration file. The texts, the
+       file and its settings are in assets/data/config_file.yaml. The page shows the
+       starting state of all tabs, config-file.js keeps them up to date, and
+       preview.js runs the File Manager and the terminal. */ -}}
+{{- $data := resources.Get "data/config_file.yaml" | transform.Unmarshal }}
+{{- $panel := resources.Get "data/control_panel.yaml" | transform.Unmarshal }}
+{{- $lines := split $data.file "\n" }}
+
+{{- /* The file with the starting values, for the File Manager, and the output of the
+       commands that show one of them */ -}}
+{{- $changed := 0 }}
+{{- $now := slice }}
+{{- $commands := $data.terminal.commands }}
+{{- range $index, $line := $lines }}
+    {{- range where $data.settings "line" (add $index 1) }}
+        {{- $new := replaceRE `\S+$` .start $line }}
+        {{- if ne $new $line }}{{ $changed = add $changed 1 }}{{ end }}
+        {{- $line = $new }}
+    {{- end }}
+    {{- $now = $now | append $line }}
+{{- end }}
+{{- $list := slice }}
+{{- range $data.files.list }}
+    {{- if .cursor }}
+        {{- $list = $list | append (merge . (dict "text" (delimit $now "\n"))) }}
+    {{- else }}
+        {{- $list = $list | append . }}
+    {{- end }}
+{{- end }}
+{{- $output := slice }}
+{{- range $command := $data.terminal.commands }}
+    {{- $text := .output | default "" }}
+    {{- range $data.settings }}
+        {{- $text = replace $text (printf "[%d]" (int .line)) (printf `<span data-line="%d">%s</span>` (int .line) .start) }}
+    {{- end }}
+    {{- $output = $output | append (dict "command" .command "output" $text) }}
+{{- end }}
+{{- range $data.terminal.shared }}
+    {{- $output = $output | append (where $panel.terminal.commands "command" .) }}
+{{- end }}
+<!-- INTRO -->
+<div class="vm-story wb-story">
+    <div class="wb-story-text">
+        <span class="vm-badge">{{ $data.badge }}</span>
+        <h2>{{ delimit $data.heading "<br>" | safeHTML }}</h2>
+        <p>{{ $data.text }}</p>
+        <a class="vm-pill" href="{{ $data.button.url }}">{{ $data.button.label }}
+            <svg class="vm-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <p class="vm-facts">{{ $data.systems | markdownify }}</p>
+    </div>
+    <div class="wb-config" role="group" aria-label="Example: {{ $data.module }}">
+        <div class="wb-config-tabs">
+            <div role="tablist" aria-label="Ways to work on the file">
+                {{- range $index, $tab := $data.tabs }}
+                <button type="button" role="tab" id="wb-tab-{{ .id }}" aria-controls="wb-panel-{{ .id }}" aria-selected="{{ eq $index 0 }}"{{ if $index }} tabindex="-1"{{ end }}><svg class="vm-icon" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-{{ .icon }}"/></svg>{{ .label }}</button>
+                {{- end }}
+            </div>
+            <em>Example</em>
+        </div>
+
+        <div class="wb-panel" role="tabpanel" id="wb-panel-settings" aria-labelledby="wb-tab-settings">
+            <div class="wb-config-row wb-config-settings">
+                {{- range $setting := $data.settings }}
+                <label>{{ .label }}
+                    {{- with .options }}
+                    <select data-line="{{ $setting.line }}">
+                        {{- range . }}
+                        <option{{ if eq . $setting.start }} selected{{ end }}>{{ . }}</option>
+                        {{- end }}
+                    </select>
+                    {{- else }}
+                    <input type="checkbox" role="switch" value="{{ .on }}" data-off="{{ .off }}" data-line="{{ .line }}"{{ if eq .start .on }} checked{{ end }}>
+                    {{- end }}
+                </label>
+                {{- end }}
+            </div>
+            {{- /* A line with a setting is there twice: as it is, and as it becomes */}}
+            <div class="wb-config-main wb-config-file">
+                {{- range $index, $line := $lines }}
+                {{- $number := add $index 1 }}
+                {{- with where $data.settings "line" $number }}
+                {{- $start := (index . 0).start }}
+                {{- $value := index (findRE `\S+$` $line) 0 }}
+                <div class="wb-edit" data-line="{{ $number }}" data-value="{{ $value }}"{{ if ne $start $value }} data-changed{{ end }}>
+                    <div class="wb-line"><i>{{ $number }}</i><span>{{ $line }}</span></div>
+                    <div class="wb-line"><i>{{ $number }}</i><span>{{ strings.TrimSuffix $value $line }}<b>{{ $start }}</b></span></div>
+                </div>
+                {{- else }}
+                <div class="wb-line{{ if hasPrefix $line "#" }} wb-comment{{ end }}"><i>{{ $number }}</i><span>{{ $line }}</span></div>
+                {{- end }}
+                {{- end }}
+            </div>
+            <div class="wb-config-foot">
+                <div><span>Lines changed</span><strong data-count="changed">{{ $changed }}</strong></div>
+                <div><span>Lines kept</span><strong data-count="kept">{{ sub (len $lines) $changed }}</strong></div>
+                <div><span>Your comments</span><strong>In place</strong></div>
+            </div>
+        </div>
+
+        <div class="wb-panel wb-files" role="tabpanel" id="wb-panel-files" aria-labelledby="wb-tab-files" hidden>
+            <div class="wb-config-row">
+                <span class="wb-path">{{ $data.files.path }}</span>
+                {{- $folders := where (where $data.files.list "size" "eq" nil) "cursor" "eq" nil }}
+                <span><span data-files>{{ sub (len $data.files.list) (len $folders) }}</span> files, {{ len $folders }} folders</span>
+            </div>
+            <div class="wb-config-main">
+                {{- partial "preview-files.html" (dict "id" "wb-config" "list" $list "selected" $data.files.selected "formats" $panel.files.formats "keys" $panel.files.keys) }}
+            </div>
+            <div class="wb-config-foot">
+                {{- range $data.files.actions }}
+                <button type="button" data-open="{{ .dialog }}" aria-haspopup="dialog" aria-expanded="false"><svg class="vm-icon" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-{{ .icon }}"/></svg>{{ .label }}</button>
+                {{- end }}
+            </div>
+        </div>
+
+        <div class="wb-panel" role="tabpanel" id="wb-panel-terminal" aria-labelledby="wb-tab-terminal" hidden>
+            <div class="wb-config-row">
+                <span class="wb-path">root@{{ $data.terminal.host }}</span>
+                <span>{{ $data.terminal.hint }}</span>
+            </div>
+            <div class="wb-config-main">
+                {{- partial "preview-terminal.html" (dict "host" $data.terminal.host "commands" $output "start" $data.terminal.start) }}
+            </div>
+            <div class="wb-config-foot wb-config-run">
+                {{- range $data.terminal.buttons }}
+                <button type="button" data-run="{{ . }}">{{ . }}</button>
+                {{- end }}
+            </div>
+        </div>
+        <div class="sr-only" role="status"></div>
+    </div>
+</div>
+<!-- END INTRO -->
+
+<!-- SCREENSHOTS -->
+<div class="vm-shots"><span class="vm-badge">Screenshots</span></div>
+<a class="screenshot-entry" href="/screenshots/" aria-label="See all screenshots"></a>
+<!-- END SCREENSHOTS -->

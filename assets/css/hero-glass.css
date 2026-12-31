@@ -1,0 +1,439 @@
+/* The drawing in Webmin's hero: a light sheet of glass on a dark one, and a row
+   of pills that choose what they show. The markup is in hero-glass.html. It
+   looks the same in light and dark mode. Below 1024px the hero shows only its
+   text and the dots. The terminal and the File Manager are in
+   extended/preview.css, here is only what differs from the card further down the
+   page. Only webmin.com loads this file. */
+
+/* The back sheet is to the right of the front one, and partly behind it. The
+   drawing is 640px wide in a 1512px window and 516px in a 1024px one. */
+.wb-glass {
+  --front: clamp(228px, 13.93vw + 85.3px, 296px);
+  --front-pad: clamp(18px, 1.03vw + 7.5px, 23px);
+  --back-left: calc(var(--front) * 0.33);
+  --back-pad: calc(var(--front) - var(--back-left) + clamp(18px, 2.05vw - 3px, 28px));
+  --back-height: 320px;
+  display: none;
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+@media (min-width: 1024px) {
+  .wb-glass {
+    display: block;
+  }
+}
+
+/* The shared styles show every section */
+.wb-glass [hidden] {
+  display: none;
+}
+
+.wb-glass :where(p, ol, li, pre) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-glass :where(button, select, input) {
+  margin: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.wb-glass :is(button, select, label) {
+  cursor: pointer;
+}
+
+.wb-glass :is(button, select, input, a):focus-visible {
+  outline: 2px solid #9cc3ff;
+  outline-offset: 2px;
+}
+
+/* Front sheet. The blue under it keeps the dots of the hero away from the glass.
+   Its edge is a shadow, so all positions count from the sheet's own corner. */
+.wb-glass::before,
+.wb-front {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 36px auto auto 0;
+  width: var(--front);
+  height: 232px;
+  border-radius: 18px;
+}
+
+.wb-glass::before {
+  content: "";
+  background: #0b348f;
+}
+
+.wb-front {
+  z-index: 1;
+  padding-inline: var(--front-pad);
+  background: linear-gradient(160deg, #f7f9fff5, #e6ebfaf0);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px #ffffff80, 0 24px 50px -18px rgba(0, 4, 24, 0.75);
+  color: #13224d;
+  font-size: clamp(13.5px, 0.31vw + 10.3px, 15px);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.wb-front :focus-visible {
+  outline-color: #1c5fe0;
+}
+
+.wb-title {
+  padding-top: 18px;
+  font: 600 22px/24px "Roboto Condensed", "Roboto", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.wb-note {
+  height: 26px;
+  padding-top: 5px;
+  box-sizing: border-box;
+  color: #4d5b84;
+  font-size: clamp(12px, 0.41vw + 7.8px, 14px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Terminal: commands to try. The dark one ran last. File Manager: actions, where
+   the dark one has its dialog open. */
+.wb-commands {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.wb-commands button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: #ffffffbf;
+  box-shadow: inset 0 0 0 1px #ffffffa6, 0 1px 3px #13224d24;
+  color: #13224d;
+  font: 400 clamp(11.5px, 0.31vw + 8.3px, 13px)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.wb-commands :is(span, svg) {
+  color: #7d8ab0;
+}
+
+.wb-commands button:hover {
+  background: #fff;
+}
+
+.wb-commands :is(.on, [aria-expanded="true"]) {
+  background: #13224d;
+  box-shadow: none;
+  color: #fff;
+}
+
+.wb-commands :is(.on, [aria-expanded="true"]) :is(span, svg) {
+  color: #c6d2f0;
+}
+
+.wb-commands :is(.on, [aria-expanded="true"]):hover {
+  background: #1b2f66;
+}
+
+.wb-glass .vm-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.wb-commands.wb-actions button {
+  font: inherit;
+}
+
+/* Settings: a label and its control per row, 57px high */
+.wb-rows {
+  margin-top: 4px;
+}
+
+.wb-rows label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 57px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.wb-rows label + label {
+  border-top: 1px solid #13224d26;
+}
+
+.wb-rows select {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 88px;
+  height: 34px;
+  padding: 0 26px 0 11px;
+  border-radius: 8px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235d6b94' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4.2 4 4 4-4'/%3E%3C/svg%3E") right 9px center / 12px no-repeat;
+  box-shadow: 0 1px 3px #13224d24;
+  color: inherit;
+}
+
+/* iPhones and iPads enlarge the page for smaller text */
+@media (pointer: coarse) {
+  .wb-glass .wb-rows select {
+    font-size: 16px;
+  }
+}
+
+.wb-rows input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 99px;
+  background: radial-gradient(circle at 13px, #fff 9.6px, transparent 10.2px) #7e8bb0;
+  cursor: pointer;
+}
+
+.wb-rows input:checked {
+  background: radial-gradient(circle at 33px, #fff 9.6px, transparent 10.2px) #0b46c9;
+}
+
+/* From the edge of the front sheet to the changed lines */
+.wb-wires {
+  position: absolute;
+  top: 0;
+  left: calc(100% - 17px);
+  width: 42px;
+  height: 100%;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.6;
+  pointer-events: none;
+}
+
+.wb-wires circle {
+  fill: var(--tone);
+  stroke: none;
+}
+
+/* Back sheet. Its text is a little smaller than 13px where the longest line would
+   not fit otherwise: 38 characters, or 34 in the settings files. */
+.wb-back {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--back-height);
+  margin-left: var(--back-left);
+  border-radius: 18px;
+  background: linear-gradient(#080f2b, #050a1e);
+  box-shadow: inset 0 0 0 1px #ffffff21, 0 30px 60px -24px rgba(0, 4, 24, 0.8);
+  color: #dfe7f8;
+  overflow: hidden;
+}
+
+.wb-back section {
+  height: 100%;
+  padding: 0 18px 0 var(--back-pad);
+  container-type: inline-size;
+}
+
+/* The rule under the title */
+.wb-back::before {
+  content: "";
+  position: absolute;
+  inset: 45px 0 auto;
+  border-top: 1px solid #ffffff17;
+}
+
+.wb-back :is(.wb-path, .wb-screen, .wb-code, .wb-lines) {
+  font: 400 13px/25px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: min(13px, 4.36cqi);
+}
+
+.wb-back .wb-path {
+  color: #a9b7d8;
+  line-height: 46px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Terminal */
+.wb-back .wb-screen {
+  box-sizing: border-box;
+  height: calc(var(--back-height) - 46px);
+  margin-right: -18px;
+  padding: 13px 18px 13px 0;
+  scrollbar-width: none;
+}
+
+.wb-back:has(.wb-screen input:focus-visible) {
+  outline: 2px solid #9cc3ff;
+  outline-offset: 2px;
+}
+
+/* File Manager: from the front sheet to the right edge */
+.wb-back .wb-files {
+  --back-pad: calc(var(--front) - var(--back-left) + 14px);
+  --fm-pad: clamp(12px, 1.23vw - 0.6px, 18px);
+  --fm-head: 36px;
+  --fm-row: 36px;
+  --fm-size: 62px;
+  --fm-mode: 58px;
+  --fm-ink: #dfe7f8;
+  --fm-dim: #a9b7d8;
+  --fm-faint: #8494bd;
+  --fm-icon: #9fb0dc;
+  --fm-line: #ffffff12;
+  --fm-rule: #ffffff17;
+  --fm-hover: #ffffff0a;
+  --fm-pick: #122357;
+  --fm-pick-ink: #fff;
+  --fm-new: #4fd48b;
+  --fm-button: #fff;
+  --fm-button-line: #8fb0ff59;
+  --fm-button-hover: #ffffff14;
+  --fm-go: #3d74ff;
+  --fm-go-hover: #5285ff;
+  --fm-go-off: #3d74ff66;
+  --fm-go-off-ink: #ffffff80;
+  --fm-bar: #0b1433;
+  --fm-box: #14224f;
+  --fm-box-line: #8fb0ff4d;
+  --fm-box-shadow: 0 18px 40px -12px #00041ecc;
+  --fm-box-rule: #ffffff1a;
+  --fm-box-tick: #8fb0ff99;
+  --fm-close: #c6d2f0;
+  --fm-field: #0a1536;
+  --fm-field-line: #8fb0ff40;
+  --fm-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a9b7d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4.2 4 4 4-4'/%3E%3C/svg%3E");
+  --fm-number: #7585ae;
+  --fm-word: #ffb25c;
+  --fm-path: #7cc7ff;
+  --fm-note: #7f8fb8;
+  position: relative;
+  padding-right: 0;
+}
+
+.wb-files .wb-path {
+  padding-right: 18px;
+}
+
+.wb-back .wb-editor {
+  inset: 46px 0 0 var(--back-pad);
+}
+
+.wb-back .wb-dialog {
+  inset: 57px 12px auto calc(var(--back-pad) + 4px);
+}
+
+/* The longest line in the editor, 38 characters, decides the size of the text */
+.wb-back .wb-code {
+  padding: 8px var(--fm-pad) 0;
+  font-size: min(13px, (100cqi - 2 * var(--fm-pad)) / 23.2);
+  line-height: 24px;
+}
+
+.wb-back .wb-code li {
+  height: 24px;
+}
+
+/* Settings file, with room for the lines from the controls. The light of a
+   changed line reaches under the front sheet. */
+.wb-back .wb-settings {
+  --back-pad: calc(var(--front) - var(--back-left) + 34px);
+}
+
+.wb-back .wb-lines {
+  padding-top: 17px;
+  font-size: min(13px, 4.8cqi);
+}
+
+.wb-lines li {
+  height: 42px;
+  margin: 0 -18px 0 calc(-1 * var(--back-pad));
+  padding: 0 18px 0 var(--back-pad);
+  line-height: 42px;
+  white-space: pre;
+}
+
+.wb-lines .live {
+  background: linear-gradient(to right, color-mix(in srgb, var(--tone) 38%, transparent), transparent 94%);
+}
+
+.wb-lines .note {
+  color: #7f8fb8;
+}
+
+.wb-lines b {
+  padding: 0.25em 0.4em;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tone) 24%, transparent);
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.wb-lines b:empty {
+  padding: 0;
+}
+
+/* Pills */
+.wb-pills {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 2.42cqi - 8.5px, 7px);
+  margin-top: 38px;
+  font-size: clamp(12px, 0.81cqi + 7.8px, 13px);
+  font-weight: 400;
+}
+
+.wb-pills > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 clamp(5.5px, 3.63cqi - 13.2px, 10px);
+  border: 1px solid #3d5ea8;
+  border-radius: 99px;
+  background: #0c2c78;
+  color: #dbe5fb;
+  white-space: nowrap;
+}
+
+/* The colour of the module */
+.wb-pills > button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.wb-pills > :is(button, a):hover {
+  background: #143a94;
+  color: #fff;
+}
+
+.wb-pills > a {
+  border-style: dashed;
+}
+
+/* The stroke makes the label heavier without making the pill wider */
+.wb-pills > button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #0b2a72;
+  -webkit-text-stroke: 0.4px;
+}

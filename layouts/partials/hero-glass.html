@@ -1,0 +1,114 @@
+{{- /* Hero drawing: a light sheet of glass on a dark one. The front sheet is what
+       you click in Webmin, the back sheet is what happens on the server. All
+       views are here, one of them visible; hero-glass.js switches between them.
+       The content is in assets/data/control_panel.yaml. Text with several spaces
+       in a row is in a pre element, because the build removes them elsewhere. */ -}}
+{{- $data := resources.Get "data/control_panel.yaml" | transform.Unmarshal }}
+
+{{- /* Settings views: the controls in the order of their values in the file, and
+       where the line from each control ends. The numbers are the middles of the
+       rows on the front sheet and of the lines on the back sheet. */ -}}
+{{- $views := slice }}
+{{- range $data.settings }}
+    {{- $view := . }}
+    {{- $controls := slice }}
+    {{- range $i, $line := .lines }}
+        {{- range findRE `\[(knob|one|two)\]` $line }}
+            {{- $id := trim . "[]" }}
+            {{- $control := index $view $id }}
+            {{- $start := $control.start }}
+            {{- if ne $id "knob" }}{{ $start = cond $start 1 0 }}{{ end }}
+            {{- $controls = $controls | append (merge $control (dict "id" $id "line" $i "value" (index $control.values $start))) }}
+        {{- end }}
+    {{- end }}
+    {{- $views = $views | append (merge . (dict "controls" $controls)) }}
+{{- end }}
+
+<div class="wb-glass">
+    <!-- What you click in Webmin -->
+    <div class="wb-front">
+        <section data-view="terminal" aria-label="Terminal">
+            <p class="wb-title">Terminal</p>
+            <p class="wb-note">A full shell in your browser. Try one:</p>
+            <div class="wb-commands">
+                {{- range $i, $command := where $data.terminal.commands "button" true }}
+                <button type="button" data-run="{{ .command }}"{{ if eq $i 0 }} class="on"{{ end }}>{{ .command }} <span aria-hidden="true">↵</span></button>
+                {{- end }}
+            </div>
+        </section>
+        <section data-view="files" aria-label="File Manager" hidden>
+            <p class="wb-title">File Manager</p>
+            <p class="wb-note"><b data-picked>{{ $data.files.selected }}</b> is selected. Try one:</p>
+            <div class="wb-commands wb-actions">
+                {{- range $data.files.actions }}
+                <button type="button" data-open="{{ .dialog }}" aria-haspopup="dialog" aria-expanded="false">{{ .label }} <svg class="vm-icon" aria-hidden="true" viewBox="-8 -8 16 16"><use href="#vm-i-{{ .icon }}"/></svg></button>
+                {{- end }}
+            </div>
+        </section>
+        {{- range $views }}
+        <section data-view="{{ .id }}" aria-label="{{ .name }}" style="--tone: {{ .tone | safeCSS }}" hidden>
+            <p class="wb-title">{{ .name }}</p>
+            <div class="wb-rows">
+                {{- range .controls }}
+                <label>
+                    {{ .label }}
+                    {{ if eq .id "knob" -}}
+                    {{- $values := .values }}{{ $start := .start }}
+                    <select name="knob" autocomplete="off">
+                        {{- range $i, $name := .names }}
+                        <option value="{{ index $values $i }}"{{ if eq $i $start }} selected{{ end }}>{{ $name }}</option>
+                        {{- end }}
+                    </select>
+                    {{- else -}}
+                    <input type="checkbox" role="switch" name="{{ .id }}" data-unchecked="{{ index .values 0 }}" data-checked="{{ index .values 1 }}" autocomplete="off"{{ if .start }} checked{{ end }}>
+                    {{- end }}
+                </label>
+                {{- end }}
+            </div>
+            <svg class="wb-wires" viewBox="0 0 42 232" aria-hidden="true">
+                {{- range $i, $control := .controls }}
+                {{- $from := add 74.5 (mul 57 $i) }}{{ $to := add 48 (mul 42 .line) }}
+                <g data-wire="{{ .id }}"{{ if not .value }} display="none"{{ end }}><path d="M0 {{ $from }}C22 {{ $from }} 16 {{ $to }} 38 {{ $to }}"/><circle cx="39" cy="{{ $to }}" r="3"/></g>
+                {{- end }}
+            </svg>
+        </section>
+        {{- end }}
+    </div>
+
+    <!-- What happens on the server -->
+    <div class="wb-back">
+        <section data-view="terminal" aria-label="Terminal screen">
+            <p class="wb-path">root@your-server</p>
+            {{- partial "preview-terminal.html" (dict "host" "server" "commands" $data.terminal.commands "start" (slice "df -h")) }}
+        </section>
+        <section data-view="files" class="wb-files" aria-label="Files" hidden>
+            <p class="wb-path">{{ $data.files.path }}</p>
+            {{- partial "preview-files.html" (merge $data.files (dict "id" "wb-glass")) }}
+        </section>
+        {{- range $views }}
+        <section data-view="{{ .id }}" class="wb-settings" aria-label="{{ .path }}" style="--tone: {{ .tone | safeCSS }}" hidden>
+            <p class="wb-path">{{ .path }}</p>
+            <ol class="wb-lines">
+                {{- $controls := .controls }}
+                {{- range $i, $line := .lines }}
+                {{- $html := htmlEscape $line }}
+                {{- range where $controls "line" $i }}
+                {{- $html = replace $html (printf "[%s]" .id) (printf "<b data-value=\"%s\">%s</b>" .id .value) }}
+                {{- end }}
+                <li{{ if hasPrefix $line "#" }} class="note"{{ else if where $controls "line" $i }} class="live"{{ end }}>{{ $html | safeHTML }}</li>
+                {{- end }}
+            </ol>
+        </section>
+        {{- end }}
+    </div>
+
+    <div class="wb-pills" role="group" aria-label="Choose a module">
+        <button type="button" data-show="terminal" aria-pressed="true" style="--tone: {{ $data.terminal.tone | safeCSS }}">Terminal</button>
+        <button type="button" data-show="files" aria-pressed="false" style="--tone: {{ $data.files.tone | safeCSS }}">File Manager</button>
+        {{- range $views }}
+        <button type="button" data-show="{{ .id }}" aria-pressed="false" style="--tone: {{ .tone | safeCSS }}">{{ .pill }}</button>
+        {{- end }}
+        <a href="/docs/#modules">120+ modules</a>
+    </div>
+    <p class="sr-only" role="status"></p>
+</div>
