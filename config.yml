@@ -1,6 +1,6 @@
 baseURL: https://webmin.com/
 # baseURL: https://webmin.dev/
-languageCode: en-us
+locale: en-us
 title: Webmin
 theme: PaperMod
 
