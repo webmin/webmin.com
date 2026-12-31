@@ -1,0 +1,25 @@
+<!-- INSTALL -->
+<section class="vm-pro wb-install" aria-labelledby="install-webmin">
+    <div>
+        <h2 id="install-webmin">Install it in three lines</h2>
+        <p>This sets up the Webmin repository, so later updates arrive with your other packages. Then open port 10000 in your browser.</p>
+    </div>
+    <a href="/download/">All downloads</a>
+    <div class="install-command" data-install-cmd="webmin" data-os="deb" data-tool="curl">
+        <div class="install-command__box">
+            <button type="button" class="install-command__copy" aria-label="Copy install command" title="Copy install command" data-copy-label="copy" data-copied-label="copied!">copy</button>
+            <div class="install-command__scroll">
+                <pre class="install-command__command">curl -fsSLO https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+sudo sh webmin-setup-repo.sh
+sudo apt-get install webmin --install-recommends</pre>
+            </div>
+        </div>
+        <div class="install-command__options" role="group" aria-label="Installation options">
+            <div class="install-command__pair" role="group" aria-label="Operating system family">
+                <button type="button" class="install-command__option" data-group="os" data-value="deb" aria-pressed="true" title="Build the command for Debian-family systems such as Debian and Ubuntu">Debian <span class="install-command__option-note">family</span></button>
+                <button type="button" class="install-command__option" data-group="os" data-value="rpm" aria-pressed="false" title="Build the command for Red Hat family systems such as RHEL, Rocky, Alma, or Oracle Linux">Red Hat <span class="install-command__option-note">family</span></button>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END INSTALL -->

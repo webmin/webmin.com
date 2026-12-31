@@ -140,6 +140,13 @@
         return pro ? buildProCmd : buildGplCmd;
     };
 
+    // Text for the clipboard: the shown command, unless its builder offers
+    // another one in a copyText function with the same arguments
+    const copiedCmd = function (box) {
+        const builder = resolveBuilder(box);
+        return (builder.copyText || builder)(readOpts(box), box);
+    };
+
     // Offer the loaded licenses as a picker, a clear note for signed-in
     // users without a usable license, or a sign-in link for visitors,
     // placed just before the edition switch
@@ -440,7 +447,7 @@
         if (copyButton) {
             copyButton.addEventListener("click", function (e) {
                 e.preventDefault();
-                const cmd = resolveBuilder(box)(readOpts(box), box);
+                const cmd = copiedCmd(box);
                 navigator.clipboard.writeText(cmd).then(
                     function () {
                         copyState(copyButton, true);
