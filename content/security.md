@@ -79,6 +79,14 @@ See the [changelog](/changelog/) for other fixes, including the module access, f
 
   > Thanks to iPuppeteer - Red Centipede Security for finding and reporting this
 
+#### Custom Commands file editor can access files of other users
+
+- If a file editor is configured for a file in a directory that a user can
+  write to, that user can replace the file with a link. Anyone allowed to use
+  the editor can then read or change files as root, and so run commands as root.
+
+  > Thanks to Paul Stokreef, Noterix for finding and reporting this
+
 #### MySQL and PostgreSQL module users can run commands as root
 
 - An untrusted Webmin user with access to all databases in either module can
